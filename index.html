@@ -101,6 +101,62 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text
 .sug-mini-dot{position:absolute;right:2px;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .sug-mini-dot.travel{background:var(--amber)}
 
+/* DAILY / ROUTINE CHECK */
+.daily-bar{background:var(--white);border-bottom:2px solid var(--border);padding:0 20px;display:flex;justify-content:center}
+.daily-bar.all-done{background:var(--green-bg)}
+.daily-inner{width:100%;max-width:var(--max-w);padding:9px 0}
+.daily-head{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.daily-ico{font-size:15px}
+.daily-title{font-size:13px;font-weight:700;color:var(--ora2)}
+.daily-bar.all-done .daily-title{color:var(--green)}
+.daily-date{font-size:11px;color:var(--text3)}
+.daily-prog{font-size:11px;font-weight:700;color:var(--ora2);background:var(--ora-bg);border:1px solid var(--ora-mid);border-radius:20px;padding:2px 9px;white-space:nowrap}
+.daily-prog.all-done{color:var(--green);background:var(--white);border-color:var(--green-mid)}
+.daily-prog.travel{color:var(--amber);background:var(--white);border-color:#CBD3EE}
+.daily-bar.travel-day-bar{background:var(--amber-bg)}
+.daily-bar.travel-day-bar .daily-title{color:var(--amber)}
+.rt-cfg{font-size:11px;background:var(--white);border:1px solid var(--border);border-radius:20px;color:var(--text3);cursor:pointer;padding:3px 10px;font-family:inherit;white-space:nowrap}
+.rt-cfg:hover{color:var(--ora2);background:var(--ora-bg);border-color:var(--ora-mid)}
+.daily-body{display:none;margin-top:9px}
+.daily-body.open{display:block}
+.rt-sec{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.05em;margin:9px 0 5px}
+.rt-sec:first-child{margin-top:0}
+.rt-row{display:flex;gap:9px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;margin-bottom:5px;border-left:3px solid var(--ora-mid)}
+.rt-row.rt-done{opacity:.6;border-left-color:var(--green);background:var(--green-bg)}
+.rt-row.rt-late-row{border-left-color:var(--red);background:var(--red-bg)}
+.rt-row.rt-soon-row{opacity:.72;border-style:dashed}
+.rt-main{flex:1;min-width:0}
+.rt-title{font-size:13px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
+.rt-row.rt-done .rt-title{text-decoration:line-through;color:var(--text3)}
+.rt-tag{font-size:10px;color:var(--text3);background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-weight:400}
+.rt-late{font-size:10px;color:var(--red);font-weight:600}
+.rt-soon{font-size:10px;color:var(--amber);font-weight:600}
+.rt-due{font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace}
+.rt-doc{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.rt-sel,.rt-num{border:1.5px solid var(--border2);border-radius:6px;padding:4px 6px;font-size:12px;font-family:inherit;background:var(--white);color:var(--text);outline:none}
+.rt-sel:focus,.rt-num:focus{border-color:var(--ora)}
+.rt-num{width:60px;font-family:'JetBrains Mono',monospace}
+.rt-add{font-size:11px;border:1.5px solid var(--ora);background:var(--ora);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.rt-add:hover{background:var(--ora2)}
+.rt-total{font-size:11px;color:var(--ora2);font-weight:600}
+.rt-hint{font-size:10px;color:var(--text3)}
+.rt-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rt-chip{font-size:11px;background:var(--ora-bg);border:1px solid var(--ora-mid);color:var(--ora2);border-radius:20px;padding:2px 4px 2px 9px;display:inline-flex;align-items:center;gap:2px;font-family:'JetBrains Mono',monospace}
+.rt-chip button{border:none;background:none;color:var(--text3);cursor:pointer;font-size:11px;padding:0 4px;font-family:inherit}
+.rt-chip button:hover{color:var(--red)}
+.rt-link{font-size:11px;border:1px solid var(--border);background:var(--white);border-radius:6px;padding:3px 8px;cursor:pointer;font-family:inherit;color:var(--text2);flex-shrink:0;white-space:nowrap}
+.rt-link:hover{background:var(--ora-bg);color:var(--ora2);border-color:var(--ora-mid)}
+.rt-upcoming{font-size:11px;color:var(--text3);margin-top:7px;line-height:1.6}
+.rt-empty{font-size:12px;color:var(--text3);padding:4px 0}
+/* routine manager modal */
+.rt-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.rt-item.off{opacity:.42}
+.rt-item-name{flex:1;color:var(--text2);min-width:0}
+.rt-item-freq{font-size:11px;color:var(--text3);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.rt-edit-row{display:flex;gap:6px;margin:4px 0 8px;padding:8px;background:var(--ora-bg);border-radius:8px;border:1px solid var(--border);flex-wrap:wrap}
+.rt-edit-row input,.rt-edit-row select{border:1.5px solid var(--border2);border-radius:6px;padding:6px 8px;font-size:12px;font-family:inherit;color:var(--text);outline:none;background:var(--white)}
+.rt-edit-row input:focus,.rt-edit-row select:focus{border-color:var(--ora)}
+
 /* CYCLE (footer, hidden entry) */
 .footer-hidden-link{text-align:center;padding:14px 20px 22px}
 .footer-hidden-link span{font-size:11px;color:var(--border2);cursor:pointer;letter-spacing:.05em;user-select:none}
@@ -397,6 +453,10 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
 }
 @media(max-width:600px){
   .hdr-email{display:none}
+  .daily-date{display:none}
+  .rt-cfg{font-size:10px;padding:3px 8px}
+  .rt-doc{gap:4px}
+  .rt-add{width:auto}
   .week-grid{grid-template-columns:36px repeat(5,1fr)}
   .btn{width:100%;justify-content:center}
 }
@@ -448,6 +508,21 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
         <button class="sug-refresh" onclick="buildSuggestion()">↻ 重新分析</button>
       </div>
       <div class="sug-mini" id="sug-mini"></div>
+    </div>
+  </div>
+
+  <div class="daily-bar" id="daily-bar">
+    <div class="daily-inner">
+      <div class="daily-head" onclick="toggleDailyCard()">
+        <span class="daily-ico" id="daily-ico">✅</span>
+        <span class="daily-title">每日確認</span>
+        <span class="daily-date mono" id="daily-date"></span>
+        <span class="daily-prog" id="daily-prog"></span>
+        <div style="flex:1"></div>
+        <button class="rt-cfg" onclick="event.stopPropagation();openRoutineModal()" title="管理例行事項">⚙ 例行設定</button>
+        <span class="t-arrow" id="daily-arrow">▼</span>
+      </div>
+      <div class="daily-body" id="daily-body"></div>
     </div>
   </div>
 
@@ -688,6 +763,35 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
   </div>
 </div>
 
+<!-- ROUTINE MODAL -->
+<div class="modal-overlay" id="routine-modal">
+  <div class="modal" style="max-width:560px;max-height:92vh">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <div class="modal-title" style="margin:0">⚙ 例行事項設定</div>
+      <button class="btn btn-ora" onclick="closeModal('routine-modal')" style="padding:6px 14px;font-size:12px">完成</button>
+    </div>
+    <div style="font-size:11px;color:var(--text3);line-height:1.7;margin-bottom:12px">
+      每日項目每天出現一次；每月／每年項目到期後會一直留著，直到打勾為止（逾期會標紅）。<br>
+      每月日期可填多個，用逗號分隔；「月底」或 31 代表當月最後一天（30/31 都通用）。
+    </div>
+    <div id="routine-list"></div>
+    <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.04em;margin-bottom:8px">＋ 新增例行事項</div>
+      <div class="rt-edit-row">
+        <input type="text" id="rt-new-icon" placeholder="📌" maxlength="2" style="width:52px;text-align:center">
+        <input type="text" id="rt-new-title" placeholder="事項名稱" style="flex:1;min-width:130px">
+        <select id="rt-new-freq" onchange="onRoutineFreqChange('new')">
+          <option value="daily">每日</option>
+          <option value="monthly" selected>每月</option>
+          <option value="yearly">每年</option>
+        </select>
+        <input type="text" id="rt-new-sched" placeholder="10,20,月底" style="width:110px">
+        <button class="btn btn-ora" onclick="addRoutine()" style="font-size:12px;padding:6px 14px">新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- XUN MODAL -->
 <div class="modal-overlay" id="xun-modal">
   <div class="modal" style="max-width:520px">
@@ -808,6 +912,23 @@ const CLAUDE_PROMPT=`請幫我整理以下信件或訊息中的待辦事項，�
 ---
 （請將信件或Line訊息貼在這裡）`;
 
+// ── 例行事項預設值（可在「⚙ 例行設定」自行增刪修改）──
+// freq:'daily' 每日｜'monthly' 每月（days：日期陣列，99＝當月最後一天）｜'yearly' 每年（month/day）
+// kind:'doc' 代表可登記「計畫代碼＋件數」的特殊列
+const DEFAULT_ROUTINES=[
+  {id:'r-doc',  icon:'📄',title:'公文簽核',              freq:'daily',  kind:'doc'},
+  {id:'r-msg',  icon:'📧',title:'Email / Line 要求事項確認',freq:'daily'},
+  {id:'r-xun',  icon:'📋',title:'填旬卡',                freq:'monthly',days:[10,20,99],link:'xun'},
+  {id:'r-acct', icon:'📒',title:'記帳',                  freq:'monthly',days:[10]},
+  {id:'r-baby', icon:'🍼',title:'繳托嬰費用',            freq:'monthly',days:[1]},
+  {id:'r-card', icon:'💳',title:'抵繳卡費',              freq:'monthly',days:[15]},
+  {id:'r-tax4', icon:'🚗',title:'使用牌照稅',            freq:'yearly', month:4, day:1},
+  {id:'r-tax5', icon:'🏠',title:'房屋稅',                freq:'yearly', month:5, day:1},
+  {id:'r-tax5b',icon:'🧾',title:'綜合所得稅結算申報',    freq:'yearly', month:5, day:1},
+  {id:'r-tax7', icon:'⛽',title:'汽車燃料使用費',        freq:'yearly', month:7, day:1},
+  {id:'r-tax11',icon:'🌏',title:'地價稅',                freq:'yearly', month:11,day:1},
+];
+
 const COLORS=['#4A90C4','#3F9E8F','#6C7FC9','#8E7CC3','#4EA3B8','#5B9E6E','#C1737F','#7D93A8'];
 const COLOR_BG=['#E9F2FA','#E6F4F1','#EDEFFA','#F1EDF9','#E8F4F8','#EBF4EC','#FAEDEF','#EEF2F5'];
 const COLOR_MID=['#C3DCF0','#BFE3DC','#CDD4F0','#DCD2F0','#C6E4EE','#CBE4CF','#EFD2D7','#D2DCE4'];
@@ -856,6 +977,20 @@ function getCycleSummary(cycle){
   return {nextDate:fmtDate(next),daysLeft:diff<0?0:diff};
 }
 
+function loadRoutines(){
+  try{
+    const raw=localStorage.getItem('tm-routines');
+    if(raw){
+      const arr=JSON.parse(raw);
+      if(Array.isArray(arr)&&arr.length)return arr;
+    }
+  }catch(e){}
+  // 第一次使用：帶入預設清單，建立日設為今天（避免把過去每個月的例行事項全部倒出來變成逾期）
+  const born=new Date();
+  const bornStr=`${born.getFullYear()}-${String(born.getMonth()+1).padStart(2,'0')}-${String(born.getDate()).padStart(2,'0')}`;
+  return DEFAULT_ROUTINES.map(r=>Object.assign({},r,{active:true,createdAt:bornStr}));
+}
+
 let S={
   view:'list',inputOpen:false,itab:'paste',
   calYear:new Date().getFullYear(),calMonth:new Date().getMonth(),
@@ -882,6 +1017,11 @@ let S={
   pending:[],calToken:null,expandedProjs:new Set(),expandedCards:new Set(),editingCard:null,
   editingProj:null,
   cycle:loadCycleState(),
+  routines:loadRoutines(),
+  routineLogs:JSON.parse(localStorage.getItem('tm-routine-logs')||'null')||{},
+  editingRoutine:null,
+  dailyOpen:localStorage.getItem('tm-daily-open')!=='0',
+  _lastDocCode:null,
 };
 
 const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -918,7 +1058,7 @@ window.onload=async()=>{
     showApp(storedEmail);
     return;
   }
-  const td=new Date().toISOString().split('T')[0];
+  const td=fmtDate(new Date());
   ['w-date','p-date','w-edate','p-edate'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
   document.getElementById('w-date')&&(document.getElementById('w-date').value=td);
   document.getElementById('p-date')&&(document.getElementById('p-date').value=td);
@@ -1006,7 +1146,56 @@ async function loadFromFirebase(){
         }
       }
     });
+
+    // 即時監聽 routines（例行事項定義）
+    db.ref('cyy321_todo_9x7k/routines').on('value',snap=>{
+      if(snap.exists()){
+        const v=snap.val();
+        const loaded=(Array.isArray(v)?v:Object.values(v||{})).filter(Boolean);
+        if(loaded.length){
+          S.routines=loaded;
+          localStorage.setItem('tm-routines',JSON.stringify(S.routines));
+        }
+      }else if(!routineSeeded){
+        // 雲端還沒有例行事項 → 把預設清單推上去，之後多裝置共用
+        routineSeeded=true;
+        saveRoutinesToFirebase();
+      }
+      renderDailyBar();
+    });
+
+    // 即時監聽 routineLogs（每天／每月的打勾紀錄）
+    db.ref('cyy321_todo_9x7k/routineLogs').on('value',snap=>{
+      S.routineLogs=snap.exists()?(snap.val()||{}):{};
+      localStorage.setItem('tm-routine-logs',JSON.stringify(S.routineLogs));
+      renderDailyBar();
+    });
   });
+}
+
+let routineSeeded=false;
+async function saveRoutinesToFirebase(){
+  localStorage.setItem('tm-routines',JSON.stringify(S.routines));
+  if(!db)return;
+  try{
+    const obj={};
+    S.routines.forEach((r,i)=>{obj['k'+i]=r;});
+    await db.ref('cyy321_todo_9x7k/routines').set(obj);
+  }catch(e){console.error('saveRoutinesToFirebase',e);}
+}
+
+// 單筆打勾紀錄：payload 傳 null 代表取消打勾（直接刪除該筆）
+async function saveRoutineLog(key,payload){
+  localStorage.setItem('tm-routine-logs',JSON.stringify(S.routineLogs));
+  if(!db)return;
+  try{
+    setSyncStatus('syncing','儲存中…');
+    await db.ref('cyy321_todo_9x7k/routineLogs/'+key).set(payload);
+    setSyncStatus('ok','已同步 Firebase ✓');
+  }catch(e){
+    setSyncStatus('err','同步失敗');
+    console.error('saveRoutineLog',e);
+  }
 }
 
 async function saveTasksToFirebase(){
@@ -1079,7 +1268,7 @@ function parsePaste(){
     const code=type==='work'?(codeMatch?codeMatch[0]:'0000X'):null;
     const dateMatch=(dateRaw||'').match(/\d{4}-\d{2}-\d{2}/);
     const edateMatch=(edateRaw||'').match(/\d{4}-\d{2}-\d{2}/);
-    const date=dateMatch?dateMatch[0]:new Date().toISOString().split('T')[0];
+    const date=dateMatch?dateMatch[0]:todayStr();
     const endDate=edateMatch?edateMatch[0]:null;
     const startMatch=(startRaw||'').match(/\d{1,2}:\d{2}/);
     const endMatch=(endRaw||'').match(/\d{1,2}:\d{2}/);
@@ -1235,7 +1424,7 @@ function setView(v){S.view=v;['list','week','cal','notes','research','travel','s
 function navPrev(){if(S.view==='cal'){S.calMonth--;if(S.calMonth<0){S.calMonth=11;S.calYear--;}}else if(S.view==='week'){S.weekOffset--;}renderView();}
 function navNext(){if(S.view==='cal'){S.calMonth++;if(S.calMonth>11){S.calMonth=0;S.calYear++;}}else if(S.view==='week'){S.weekOffset++;}renderView();}
 function renderView(){
-  fillCodeSel();fillNoteCodeSel();renderMiniCalendar();
+  fillCodeSel();fillNoteCodeSel();renderMiniCalendar();renderDailyBar();
   if(S.view==='list')renderList();
   else if(S.view==='week')renderWeek();
   else if(S.view==='cal')renderCal();
@@ -1254,8 +1443,9 @@ function getTaskDates(task){
 }
 
 // ── 封存 / 暫緩 判定 ──
-const todayStr=()=>new Date().toISOString().split('T')[0];
-function daysAgoStr(n){const c=new Date();c.setDate(c.getDate()-n);return c.toISOString().split('T')[0];}
+// 一律用「本地日期」，不要用 toISOString（UTC 會讓台灣早上 8 點前的今天變成昨天）
+const todayStr=()=>fmtDate(new Date());
+function daysAgoStr(n){const c=new Date();c.setDate(c.getDate()-n);return fmtDate(c);}
 
 // 已封存＝手動封存，或完成超過 7 天（與封存區認定一致，主頁一律不再顯示）
 function isArchived(t){
@@ -1404,7 +1594,7 @@ function toggleUrgent(){
   S.showUrgentOnly=!S.showUrgentOnly;
   // Auto-expand all urgent projects when turning on
   if(S.showUrgentOnly){
-    const today=new Date().toISOString().split('T')[0];
+    const today=todayStr();
     S.projects.forEach(p=>{
       const pts=S.tasks.filter(t=>t.code===p.code&&!t.done&&!isArchived(t)&&!isDeferred(t));
       if(pts.some(t=>t.date<today||t.priority==='high'))S.expandedProjs.add(p.code);
@@ -1417,7 +1607,7 @@ function toggleUrgent(){
 function renderList(){
   document.getElementById('nav-label').textContent='';
   const el=document.getElementById('main-view');
-  const today=new Date().toISOString().split('T')[0];
+  const today=todayStr();
   const allPending=S.tasks.filter(t=>!t.done&&!isArchived(t)&&!isDeferred(t));
   const urgentCount=allPending.filter(t=>t.date<today||t.priority==='high').length;
 
@@ -1644,7 +1834,7 @@ function renderList(){
 function renderTravel(){
   document.getElementById('nav-label').textContent='';
   const el=document.getElementById('main-view');
-  const today=new Date().toISOString().split('T')[0];
+  const today=todayStr();
   const trips=S.tasks.filter(t=>t.isTravel&&!isArchived(t)).sort((a,b)=>a.date>b.date?1:-1);
   if(!trips.length){
     el.innerHTML=`<div class="empty"><div class="empty-ico">✈️</div>目前沒有標記「出差 / 商務」的行程。<br>新增任務時勾選「這次是出差」即可顯示在這裡。</div>`;
@@ -1804,7 +1994,7 @@ async function archiveTask(id){
   const t=S.tasks.find(t=>t.id===id);
   if(!t)return;
   t.archived=true;
-  t.archivedDate=new Date().toISOString().split('T')[0];
+  t.archivedDate=todayStr();
   if(!t.doneDate)t.doneDate=t.archivedDate;
   await save();renderView();buildSuggestion();
   toast('📦 已封存','ok');
@@ -1814,7 +2004,7 @@ async function archiveProject(code){
   const tasks=S.tasks.filter(t=>t.code===code&&!t.archived);
   if(!tasks.length){toast('此案子沒有待封存的任務','info');return;}
   if(!confirm(`確定要封存「${code}」的所有 ${tasks.length} 筆任務嗎？`))return;
-  const today=new Date().toISOString().split('T')[0];
+  const today=todayStr();
   tasks.forEach(t=>{
     t.archived=true;
     t.archivedDate=today;
@@ -1829,7 +2019,7 @@ async function toggleDone(id){
   if(t){
     t.done=!t.done;
     if(t.done){
-      t.doneDate=new Date().toISOString().split('T')[0];
+      t.doneDate=todayStr();
     } else {
       t.doneDate=null;
     }
@@ -2326,6 +2516,369 @@ async function clearAllArchive(){
   toast('✅ 封存已清除','ok');
 }
 
+// ── 每日 / 例行確認 ──
+function pad2(n){return String(n).padStart(2,'0');}
+function lastDayOfMonth(y,m){return new Date(y,m,0).getDate();} // m 為 1-12
+
+function freqLabel(r){
+  if(r.freq==='daily')return'每日';
+  if(r.freq==='monthly')return'每月 '+((r.days&&r.days.length?r.days:[1]).map(d=>d>=99?'月底':d+'號').join('、'));
+  if(r.freq==='yearly')return`每年 ${r.month||1}/${r.day||1}`;
+  return'';
+}
+
+// 排程字串 ⇄ 設定：每月「10,20,月底」；每年「5/1」
+function schedText(r){
+  if(r.freq==='monthly')return(r.days&&r.days.length?r.days:[1]).map(d=>d>=99?'月底':d).join(',');
+  if(r.freq==='yearly')return`${r.month||1}/${r.day||1}`;
+  return'';
+}
+function parseSched(freq,str){
+  const s=(str||'').trim();
+  if(freq==='monthly'){
+    const days=s.split(/[,，、\s]+/).filter(Boolean).map(x=>{
+      if(/月底|底|last/i.test(x))return 99;
+      const n=parseInt(x);
+      if(isNaN(n)||n<1)return null;
+      return n>=30?99:n; // 30/31 一律視為月底，2 月才不會漏掉
+    }).filter(x=>x!==null);
+    return days.length?{days:Array.from(new Set(days)).sort((a,b)=>a-b)}:null;
+  }
+  if(freq==='yearly'){
+    const m=s.match(/(\d{1,2})\s*[\/\-月]?\s*(\d{1,2})?/);
+    if(!m)return null;
+    const month=Math.min(12,Math.max(1,parseInt(m[1])||1));
+    const day=Math.min(31,Math.max(1,parseInt(m[2])||1));
+    return{month,day};
+  }
+  return{};
+}
+
+// 算出這個例行事項「附近」的到期日（上月～下月 / 去年～明年）
+function routineDueDates(r,today){
+  const t=new Date(today+'T00:00:00');
+  const out=[];
+  if(r.freq==='daily'){out.push(today);}
+  else if(r.freq==='monthly'){
+    const days=(r.days&&r.days.length)?r.days:[1];
+    for(let off=-1;off<=1;off++){
+      const d=new Date(t.getFullYear(),t.getMonth()+off,1);
+      const y=d.getFullYear(),m=d.getMonth()+1;
+      days.forEach(dd=>{
+        const day=dd>=99?lastDayOfMonth(y,m):Math.min(dd,lastDayOfMonth(y,m));
+        out.push(`${y}-${pad2(m)}-${pad2(day)}`);
+      });
+    }
+  }else if(r.freq==='yearly'){
+    const m=r.month||1,day=r.day||1;
+    [t.getFullYear()-1,t.getFullYear(),t.getFullYear()+1].forEach(y=>{
+      out.push(`${y}-${pad2(m)}-${pad2(Math.min(day,lastDayOfMonth(y,m)))}`);
+    });
+  }
+  return out;
+}
+
+// 今天要顯示的所有列：未完成的會一直留著（每月 31 天內、每年 60 天內），完成的只留 3 天
+function routineRows(){
+  const today=todayStr();
+  const rows=[];
+  (S.routines||[]).forEach(r=>{
+    if(r.active===false)return;
+    const born=r.createdAt||'0000-01-01';
+    routineDueDates(r,today).forEach(due=>{
+      if(due<born)return;
+      const key=r.id+'|'+due;
+      const log=S.routineLogs[key]||null;
+      const done=!!(log&&log.done);
+      const diff=Math.round((new Date(today+'T00:00:00')-new Date(due+'T00:00:00'))/86400000);
+      const win=r.freq==='monthly'?31:60;
+      let show=false,state='due';
+      if(diff<0){show=(r.freq!=='daily'&&diff>=-3);state='soon';}
+      else if(r.freq==='daily')show=(diff===0);
+      else show=done?(diff<=3):(diff<=win);
+      if(show)rows.push({r,due,key,log,done,diff,state});
+    });
+  });
+  const rank=x=>x.state==='soon'?2:(x.done?1:0);
+  rows.sort((a,b)=>{
+    if(rank(a)!==rank(b))return rank(a)-rank(b);
+    if(a.due!==b.due)return a.due>b.due?1:-1;
+    return 0;
+  });
+  return rows;
+}
+
+function toggleDailyCard(){
+  S.dailyOpen=!S.dailyOpen;
+  localStorage.setItem('tm-daily-open',S.dailyOpen?'1':'0');
+  renderDailyBar();
+}
+
+function routineRowHTML(x){
+  const r=x.r;
+  const late=(!x.done&&x.diff>0)?`<span class="rt-late">逾期 ${x.diff} 天</span>`:'';
+  const soon=x.state==='soon'?`<span class="rt-soon">${x.diff===-1?'明天':(-x.diff)+' 天後'}</span>`:'';
+  const dueTag=(r.freq!=='daily')?`<span class="rt-due">${x.due.slice(5).replace('-','/')}</span>`:'';
+  let extra='';
+  if(r.kind==='doc'){
+    const items=(x.log&&x.log.items)||[];
+    const total=items.reduce((s,i)=>s+(Number(i.count)||0),0);
+    const opts=sortProjects(S.projects).map(p=>`<option value="${p.code}" ${p.code===S._lastDocCode?'selected':''}>${p.code}</option>`).join('');
+    extra=`<div class="rt-doc" onclick="event.stopPropagation()">
+      <select class="rt-sel" id="rtd-code">${opts}</select>
+      <input class="rt-num" id="rtd-n" type="number" min="1" step="1" value="1">
+      <button class="rt-add" onclick="addDocEntry('${x.key}')">＋ 登記件數</button>
+      ${total?`<span class="rt-total">今日合計 ${total} 件</span>`:`<span class="rt-hint">可填可不填</span>`}
+    </div>`;
+    if(items.length){
+      extra+=`<div class="rt-chips">${items.map((i,idx)=>`<span class="rt-chip">${i.code} × ${i.count}<button onclick="delDocEntry('${x.key}',${idx})" title="刪除">✕</button></span>`).join('')}</div>`;
+    }
+  }
+  const link=r.link==='xun'?`<button class="rt-link" onclick="openXunModal()">📋 開旬卡</button>`:'';
+  return`<div class="rt-row ${x.done?'rt-done':''} ${(!x.done&&x.diff>0)?'rt-late-row':''} ${x.state==='soon'?'rt-soon-row':''}">
+    <div class="chk ${x.done?'on gn':''}" onclick="toggleRoutine('${x.key}')">${x.done?'✓':''}</div>
+    <div class="rt-main">
+      <div class="rt-title">${r.icon||'📌'} ${r.title}
+        <span class="rt-tag">${freqLabel(r)}</span>${dueTag}${late}${soon}
+      </div>
+      ${extra}
+    </div>
+    ${link}
+  </div>`;
+}
+
+function renderDailyBar(){
+  const bar=document.getElementById('daily-bar');
+  const body=document.getElementById('daily-body');
+  if(!bar||!body)return;
+  const now=new Date();
+  const wdName=['日','一','二','三','四','五','六'][now.getDay()];
+  document.getElementById('daily-date').textContent=`${now.getMonth()+1}/${now.getDate()}（${wdName}）`;
+  document.getElementById('daily-arrow').classList.toggle('open',S.dailyOpen);
+
+  // 出差日：整天不做例行確認（未完成的每月／每年項目不會消失，回來後會再出現）
+  const today=todayStr();
+  if(isTravelDay(today)){
+    const trips=S.tasks.filter(t=>!isArchived(t)&&t.isTravel&&getTaskDates(t).includes(today));
+    const names=trips.map(t=>t.title).slice(0,2).join('、');
+    bar.classList.remove('all-done');
+    bar.classList.add('travel-day-bar');
+    document.getElementById('daily-ico').textContent='✈️';
+    const p=document.getElementById('daily-prog');
+    p.textContent='出差中 · 今天免確認';
+    p.className='daily-prog travel';
+    body.innerHTML=`<div class="rt-empty">✈️ 今天有出差行程${names?`（${names}）`:''}，例行確認全部跳過。<br>未完成的每月／每年項目不會消失，回來後會自動再出現。</div>`;
+    body.classList.toggle('open',S.dailyOpen);
+    return;
+  }
+  bar.classList.remove('travel-day-bar');
+
+  const rows=routineRows();
+  const actionable=rows.filter(x=>x.state!=='soon');
+  const doneN=actionable.filter(x=>x.done).length;
+  const allDone=actionable.length>0&&doneN===actionable.length;
+
+  document.getElementById('daily-ico').textContent=allDone?'🎉':'✅';
+  const prog=document.getElementById('daily-prog');
+  prog.textContent=actionable.length?(allDone?`全部完成 ${doneN}/${actionable.length}`:`${doneN} / ${actionable.length}`):'今天沒有項目';
+  prog.className='daily-prog'+(allDone?' all-done':'');
+  bar.classList.toggle('all-done',allDone);
+
+  const daily=rows.filter(x=>x.r.freq==='daily');
+  const periodic=rows.filter(x=>x.r.freq!=='daily'&&x.state!=='soon');
+  const soon=rows.filter(x=>x.state==='soon');
+
+  let html='';
+  if(!rows.length){
+    html=`<div class="rt-empty">目前沒有例行事項，點右上角「⚙ 例行設定」新增。</div>`;
+  }else{
+    if(daily.length)html+=`<div class="rt-sec">今天</div>`+daily.map(routineRowHTML).join('');
+    if(periodic.length)html+=`<div class="rt-sec">本月 / 本年</div>`+periodic.map(routineRowHTML).join('');
+    if(soon.length){
+      html+=`<div class="rt-upcoming">🔜 即將到期：`+
+        soon.map(x=>`${x.r.icon||'📌'} ${x.r.title}（${x.due.slice(5).replace('-','/')}，${x.diff===-1?'明天':(-x.diff)+' 天後'}）`).join('、')+
+        `</div>`;
+    }
+  }
+  body.innerHTML=html;
+  body.classList.toggle('open',S.dailyOpen);
+}
+
+// 打勾要立刻有反應，畫面先更新再寫回雲端（不要等 Firebase 回來才變）
+async function toggleRoutine(key){
+  const cur=S.routineLogs[key];
+  const willDone=!(cur&&cur.done);
+  const items=(cur&&cur.items)||null;
+  let payload=null;
+  if(!willDone&&!(items&&items.length)){
+    delete S.routineLogs[key];
+  }else{
+    payload={done:willDone,doneAt:willDone?new Date().toISOString():null};
+    if(items&&items.length)payload.items=items;
+    S.routineLogs[key]=payload;
+  }
+  renderDailyBar();
+  await saveRoutineLog(key,payload);
+}
+
+async function addDocEntry(key){
+  const codeEl=document.getElementById('rtd-code');
+  const nEl=document.getElementById('rtd-n');
+  if(!codeEl||!nEl)return;
+  const code=codeEl.value;
+  const n=parseInt(nEl.value)||0;
+  if(!code){toast('請先選擇計畫代碼','err');return;}
+  if(n<=0){toast('件數請填 1 以上','err');return;}
+  S._lastDocCode=code;
+  const cur=S.routineLogs[key]||{};
+  const items=(cur.items||[]).map(i=>({code:i.code,count:Number(i.count)||0}));
+  const ex=items.find(i=>i.code===code);
+  if(ex)ex.count+=n;else items.push({code,count:n});
+  const payload={done:true,doneAt:new Date().toISOString(),items};
+  S.routineLogs[key]=payload;
+  renderDailyBar();
+  toast(`✅ 已登記 ${code} ${n} 件`,'ok');
+  await saveRoutineLog(key,payload);
+}
+
+async function delDocEntry(key,idx){
+  const cur=S.routineLogs[key];
+  if(!cur||!cur.items)return;
+  const items=cur.items.slice();
+  items.splice(idx,1);
+  const payload={done:cur.done!==false,doneAt:cur.doneAt||new Date().toISOString()};
+  if(items.length)payload.items=items;
+  S.routineLogs[key]=payload;
+  renderDailyBar();
+  await saveRoutineLog(key,payload);
+}
+
+// 統計某段期間的公文簽核件數（供旬卡摘要使用）
+function docSignStats(startDate,endDate){
+  const docIds=(S.routines||[]).filter(r=>r.kind==='doc').map(r=>r.id);
+  const byCode={};let total=0;
+  Object.keys(S.routineLogs||{}).forEach(key=>{
+    const p=key.split('|');
+    if(p.length<2)return;
+    if(docIds.indexOf(p[0])<0)return;
+    if(p[1]<startDate||p[1]>endDate)return;
+    ((S.routineLogs[key]||{}).items||[]).forEach(i=>{
+      const c=Number(i.count)||0;
+      byCode[i.code]=(byCode[i.code]||0)+c;
+      total+=c;
+    });
+  });
+  return{byCode,total};
+}
+
+// ── 例行事項管理 ──
+function openRoutineModal(){
+  S.editingRoutine=null;
+  renderRoutineList();
+  onRoutineFreqChange('new');
+  document.getElementById('routine-modal').classList.add('show');
+}
+
+function onRoutineFreqChange(scope){
+  const freq=document.getElementById(scope==='new'?'rt-new-freq':'rt-e-freq');
+  const sched=document.getElementById(scope==='new'?'rt-new-sched':'rt-e-sched');
+  if(!freq||!sched)return;
+  if(freq.value==='daily'){sched.value='';sched.disabled=true;sched.placeholder='每天都要';}
+  else{
+    sched.disabled=false;
+    sched.placeholder=freq.value==='monthly'?'10,20,月底':'5/1';
+  }
+}
+
+function renderRoutineList(){
+  const el=document.getElementById('routine-list');
+  if(!el)return;
+  const order={daily:0,monthly:1,yearly:2};
+  const sorted=[...(S.routines||[])].sort((a,b)=>(order[a.freq]??3)-(order[b.freq]??3));
+  el.innerHTML=sorted.map(r=>{
+    const editing=S.editingRoutine===r.id;
+    return`<div>
+      <div class="rt-item ${r.active===false?'off':''}">
+        <span style="font-size:15px">${r.icon||'📌'}</span>
+        <span class="rt-item-name">${r.title}${r.kind==='doc'?'<span class="rt-hint"> ・可登記件數</span>':''}</span>
+        <span class="rt-item-freq">${freqLabel(r)}</span>
+        <button class="proj-edit-btn" onclick="toggleRoutineActive('${r.id}')" title="${r.active===false?'啟用':'暫停'}">${r.active===false?'▶':'⏸'}</button>
+        <button class="proj-edit-btn" onclick="startRoutineEdit('${r.id}')">✏️</button>
+        <button class="pdel" onclick="delRoutine('${r.id}')">✕</button>
+      </div>
+      ${editing?`<div class="rt-edit-row">
+        <input type="text" id="rt-e-icon" value="${r.icon||'📌'}" maxlength="2" style="width:52px;text-align:center">
+        <input type="text" id="rt-e-title" value="${(r.title||'').replace(/"/g,'&quot;')}" style="flex:1;min-width:130px">
+        <select id="rt-e-freq" onchange="onRoutineFreqChange('edit')">
+          <option value="daily" ${r.freq==='daily'?'selected':''}>每日</option>
+          <option value="monthly" ${r.freq==='monthly'?'selected':''}>每月</option>
+          <option value="yearly" ${r.freq==='yearly'?'selected':''}>每年</option>
+        </select>
+        <input type="text" id="rt-e-sched" value="${schedText(r)}" style="width:110px" ${r.freq==='daily'?'disabled':''}>
+        <button class="btn btn-ora" onclick="saveRoutineEdit('${r.id}')" style="font-size:12px;padding:6px 12px">儲存</button>
+        <button class="btn btn-soft" onclick="cancelRoutineEdit()" style="font-size:12px;padding:6px 12px">取消</button>
+      </div>`:''}
+    </div>`;
+  }).join('')||'<div class="rt-empty">還沒有例行事項</div>';
+}
+
+function startRoutineEdit(id){S.editingRoutine=id;renderRoutineList();}
+function cancelRoutineEdit(){S.editingRoutine=null;renderRoutineList();}
+
+async function toggleRoutineActive(id){
+  const r=(S.routines||[]).find(x=>x.id===id);
+  if(!r)return;
+  r.active=(r.active===false);
+  renderRoutineList();renderDailyBar();
+  toast(r.active?'▶ 已啟用':'⏸ 已暫停','ok');
+  await saveRoutinesToFirebase();
+}
+
+async function saveRoutineEdit(id){
+  const r=(S.routines||[]).find(x=>x.id===id);
+  if(!r)return;
+  const title=document.getElementById('rt-e-title').value.trim();
+  const icon=document.getElementById('rt-e-icon').value.trim()||'📌';
+  const freq=document.getElementById('rt-e-freq').value;
+  const sched=parseSched(freq,document.getElementById('rt-e-sched').value);
+  if(!title){toast('請填寫名稱','err');return;}
+  if(!sched){toast(freq==='monthly'?'每月日期請填 1-31 或「月底」':'每年請填「月/日」，例如 5/1','err');return;}
+  r.title=title;r.icon=icon;r.freq=freq;
+  delete r.days;delete r.month;delete r.day;
+  Object.assign(r,sched);
+  S.editingRoutine=null;
+  renderRoutineList();renderDailyBar();
+  toast('✅ 已更新','ok');
+  await saveRoutinesToFirebase();
+}
+
+async function addRoutine(){
+  const title=document.getElementById('rt-new-title').value.trim();
+  const icon=document.getElementById('rt-new-icon').value.trim()||'📌';
+  const freq=document.getElementById('rt-new-freq').value;
+  const sched=parseSched(freq,document.getElementById('rt-new-sched').value);
+  if(!title){toast('請填寫名稱','err');return;}
+  if(!sched){toast(freq==='monthly'?'每月日期請填 1-31 或「月底」':'每年請填「月/日」，例如 5/1','err');return;}
+  const r=Object.assign({id:'r'+Date.now(),icon,title,freq,active:true,createdAt:todayStr()},sched);
+  S.routines=[...(S.routines||[]),r];
+  document.getElementById('rt-new-title').value='';
+  document.getElementById('rt-new-icon').value='';
+  renderRoutineList();renderDailyBar();
+  toast('✅ 例行事項已新增','ok');
+  await saveRoutinesToFirebase();
+}
+
+async function delRoutine(id){
+  const r=(S.routines||[]).find(x=>x.id===id);
+  if(!r)return;
+  if(!confirm(`確定要刪除例行事項「${r.title}」嗎？（過去的打勾紀錄會保留）`))return;
+  S.routines=(S.routines||[]).filter(x=>x.id!==id);
+  if(S.editingRoutine===id)S.editingRoutine=null;
+  renderRoutineList();renderDailyBar();
+  toast('✅ 已刪除','ok');
+  await saveRoutinesToFirebase();
+}
+
 // ── XUN SUMMARY ──
 function openXunModal(){
   const now=new Date();
@@ -2360,16 +2913,29 @@ function genXunSummary(){
     return dates.some(d=>d>=startDate&&d<=endDate);
   }).sort((a,b)=>a.date>b.date?1:-1);
 
+  // 本旬公文簽核統計（來自「每日確認」登記的計畫代碼＋件數）
+  const doc=docSignStats(startDate,endDate);
+  let docText='';
+  if(doc.total>0){
+    docText='公文簽核\n';
+    Object.keys(doc.byCode).sort().forEach(code=>{
+      const proj=S.projects.find(x=>x.code===code);
+      docText+='  • '+code+(proj?'  '+proj.name:'')+'  '+doc.byCode[code]+' 件\n';
+    });
+    docText+='  合計 '+doc.total+' 件\n';
+  }
+
   if(!inRange.length){
     document.getElementById('xun-result').textContent=`【${year}年${month}月${p.label}（${p.start}-${p.end}日）】
 
-本旬無工作項目`;
+${docText?docText:'本旬無工作項目'}`.trim();
     return;
   }
 
   let text=`【${year}年${month}月${p.label}（${p.start}-${Math.min(p.end,new Date(year,month,0).getDate())}日）】
 
 `;
+  if(docText)text+=docText+'\n';
 
   // Group by project
   const grouped={};
@@ -2428,7 +2994,7 @@ function toggleNoteType(){
 function openNewNote(){
   S.editingNote=null;
   document.getElementById('note-modal-title').textContent='新增筆記';
-  const today=new Date().toISOString().split('T')[0];
+  const today=todayStr();
   document.getElementById('n-date').value=today;
   document.getElementById('n-code').value='';
   document.getElementById('n-type').value='meeting';
@@ -2534,7 +3100,7 @@ async function deleteNote(id){
 function renderNotes(){
   document.getElementById('nav-label').textContent='';
   const el=document.getElementById('main-view');
-  const today=new Date().toISOString().split('T')[0];
+  const today=todayStr();
 
   const typeLabel={meeting:'📅 會議紀錄',free:'📝 工作筆記',decision:'✅ 決議事項',info:'📌 重要資訊'};
 
@@ -2942,6 +3508,16 @@ async function refreshData(){
   toast('✅ 已重新整理','ok');
 }
 function toast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;setTimeout(()=>t.className=`toast ${type}`,3000);}
+
+// 跨日自動換一天（頁面整夜開著時，每日確認會自動換成新的一天）
+let _lastSeenDay=todayStr();
+setInterval(()=>{
+  const d=todayStr();
+  if(d!==_lastSeenDay){
+    _lastSeenDay=d;
+    renderView();buildSuggestion();
+  }
+},60000);
 </script>
 </body>
 </html>
