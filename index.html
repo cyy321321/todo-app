@@ -398,38 +398,69 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
 .search-highlight{background:#D8EDF2;color:var(--text);border-radius:2px;padding:0 2px}
 .search-result-preview{font-size:12px;color:var(--text2);line-height:1.5}
 
-/* RESEARCH */
-:root{--teal:#3E9E96;--teal-bg:#EAF6F4;--teal-mid:#B7E0DA;--teal2:#2C7C77;--purple:#7C6FC4;--purple-bg:#F0EEF9;--purple-mid:#D5CFEE;}
-.res-card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);border-left:4px solid var(--teal);transition:all .15s;cursor:pointer}
-.res-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
-.res-card.dormant{border-left-color:var(--amber)}
-.res-card.done-res{border-left-color:var(--green);opacity:.6}
-.res-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}
-.res-field{font-size:11px;color:var(--teal2);font-weight:500;margin-bottom:8px}
-.res-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.res-status{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
-.rs-idea{background:var(--purple-bg);color:var(--purple)}
-.rs-active{background:var(--teal-bg);color:var(--teal2)}
-.rs-dormant{background:var(--amber-bg);color:var(--amber)}
-.rs-done{background:var(--green-bg);color:var(--green)}
-.res-deadline{font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace}
-.res-dormant-warn{font-size:10px;color:var(--amber);font-weight:600}
-.res-next{font-size:12px;color:var(--text2);background:var(--teal-bg);border-radius:6px;padding:6px 10px;margin-bottom:8px;border-left:2px solid var(--teal-mid)}
-.spark-list{margin-top:8px;border-top:1px solid var(--border);padding-top:8px}
-.spark-item{display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-bottom:1px solid var(--bg)}
-.spark-date{font-size:10px;color:var(--text3);font-family:'JetBrains Mono',monospace;flex-shrink:0;margin-top:2px}
-.spark-txt{font-size:12px;color:var(--text);line-height:1.5;flex:1}
-.paper-list{margin-top:6px}
-.paper-item{font-size:11px;color:var(--text2);padding:3px 0;border-bottom:1px solid var(--bg);display:flex;gap:6px}
-.paper-item::before{content:'📄';font-size:11px;flex-shrink:0}
-.res-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
-.res-detail.open{display:block}
-.res-act-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+/* 子項（案子底下的細分，例如 9999Q 部門的事 → 規範建立／辦課／受訓…） */
+.sub-chip{font-size:10px;background:var(--white);color:var(--text2);border:1px solid var(--border2);padding:0 6px;border-radius:6px;white-space:nowrap}
+.sub-head{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text2);margin:8px 2px 5px}
+.sub-head:first-child{margin-top:2px}
+.sub-head .sub-n{font-weight:400;color:var(--text3)}
+.sub-head::after{content:'';flex:1;height:1px;background:var(--cm)}
+.sub-mgr{margin:4px 0 10px;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px}
+.sub-row{display:flex;gap:5px;align-items:center;margin-bottom:5px}
+.sub-row input{border:1.5px solid var(--border2);border-radius:6px;padding:5px 7px;font-size:12px;font-family:inherit;color:var(--text);outline:none;background:var(--white);min-width:0}
+.sub-row input:focus{border-color:var(--ora)}
+.sub-row .sub-n{font-size:10px;color:var(--text3);white-space:nowrap;width:34px;text-align:right}
+/* 常用案子一鍵選 */
+.quick-codes{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:10px}
+.quick-codes .qc-label{font-size:11px;color:var(--text3);margin-right:2px}
+.qc{font-size:11px;font-family:'JetBrains Mono',monospace;border:1.5px solid var(--cm);background:var(--cb);color:var(--c);border-radius:20px;padding:3px 10px;cursor:pointer;font-weight:600}
+.qc:hover{filter:brightness(.96)}
+.qc.on{background:var(--c);color:#fff;border-color:var(--c)}
+/* 結案的案子 */
+.proj-item-row.closed{opacity:.5}
+.idle-tag{font-size:10px;color:var(--text3);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:0 6px;white-space:nowrap}
+/* 例會「＋下一次」 */
+.t-btn.nx{font-weight:700;color:var(--ora2)}
 
 .cycle-inputs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
 .cycle-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
 .cycle-input{border:1.5px solid var(--border2);border-radius:6px;padding:6px 8px;font-size:12px;font-family:inherit;background:var(--white);color:var(--text)}
 .cycle-result{background:var(--ora-bg);border:1px solid var(--ora-mid);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--text2);line-height:1.5}
+
+/* ★ 主責案：全站唯一的暖色系（其他案子都是冷色），一眼就能分出來 */
+:root{--lead:#B0601C;--lead2:#8F4A12;--lead-bg:#FBF1E6;--lead-mid:#EFCFAE}
+.lead-block{border-width:2px;box-shadow:0 2px 10px rgba(176,96,28,.14)}
+.lead-star{font-size:11px;font-weight:700;color:var(--c);white-space:nowrap}
+.lead-next{background:var(--white);border-top:1px solid var(--cm);padding:6px 14px 8px}
+.lead-block:has(.proj-tasks.open) .lead-next{display:none}
+.lead-next-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:3px 0;color:var(--text)}
+.lead-next-row.empty{color:var(--text3);font-size:11px}
+.lead-next-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--c);flex-shrink:0;width:40px}
+.lead-next-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead-next-left{font-size:10px;color:var(--text3);flex-shrink:0}
+.lead-next-row.late .lead-next-left{color:var(--red);font-weight:600}
+.lead-chip{font-size:10px;font-family:'JetBrains Mono',monospace;background:var(--lead-bg);color:var(--lead2);border:1px solid var(--lead-mid);padding:0 6px;border-radius:6px;font-weight:600;white-space:nowrap}
+.sug-mini-dot.lead{background:var(--lead)}
+.stag-lead{background:var(--lead-bg);color:var(--lead2);border:1px solid var(--lead-mid)}
+
+/* 🌱 收穫（掛在旬卡下面） */
+.hv-wrap{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--border2)}
+.hv-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hv-head-title{font-size:14px;font-weight:700;color:var(--green)}
+.hv-sub{font-size:11px;color:var(--text3)}
+.hv-auto{font-size:12px;color:var(--text2);line-height:1.7;background:var(--green-bg);border:1px solid var(--green-mid);border-radius:var(--r-xs);padding:8px 10px;margin-bottom:8px}
+.hv-lead{font-size:12px;font-weight:600;margin-top:2px}
+.hv-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.hv-chip{font-size:11px;background:var(--white);border:1px dashed var(--green-mid);color:var(--green);border-radius:20px;padding:3px 10px;cursor:pointer;font-family:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv-chip:hover{background:var(--green-bg);border-style:solid}
+textarea.hv-input{height:84px;font-family:'Noto Sans TC',sans-serif;font-size:13px;line-height:1.6;background:var(--white)}
+.hv-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.hv-hint{flex:1;font-size:11px;color:var(--text3);min-width:140px}
+.hv-history{display:none;margin-top:10px;max-height:260px;overflow-y:auto}
+.hv-history.open{display:block}
+.hv-hist-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:11px;color:var(--text3)}
+.hv-item{padding:7px 0;border-bottom:1px solid var(--border)}
+.hv-item-date{font-size:11px;font-weight:600;color:var(--green);margin-bottom:2px}
+.hv-item-txt{font-size:12px;color:var(--text);line-height:1.6;white-space:pre-wrap}
 
 @media(max-width:700px){
   .sug-inner{grid-template-columns:1fr}
@@ -468,7 +499,7 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
   <div class="login-card">
     <div class="login-ico">🌊</div>
     <div class="login-title">My To Do List</div>
-    <div class="login-sub">整理公事與私人行程，同步 Google Calendar。<br>請使用指定 Google 帳號登入。</div>
+    <div class="login-sub">整理公事與私人行程。<br>請使用指定 Google 帳號登入。</div>
     <div id="g-btn" style="display:flex;justify-content:center"></div>
     <div id="login-err">❌ 此帳號無使用權限</div>
   </div>
@@ -484,7 +515,7 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
       <div class="hdr-right">
         <div class="avatar" id="u-av">U</div>
         <button class="pill-btn" onclick="refreshData()">↻ 重新整理</button>
-        <button class="pill-btn" onclick="openXunModal()">📋 旬卡摘要</button>
+        <button class="pill-btn" onclick="openXunModal()">📋 旬卡・🌱收穫</button>
         <button class="pill-btn" onclick="openArchiveModal()">📦 封存</button>
         <button class="pill-btn" onclick="openProjModal()">⚙ 管理案子</button>
       </div>
@@ -561,15 +592,12 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
         </div>
       </div>
       <div id="area-work" style="display:none">
-        <div style="font-size:11px;color:var(--text3);margin-bottom:8px">✈️ 出差 / 商務：在新增表單右側勾選「這次是出差」，會在週曆與月曆上用不同底色標示</div>
+        <div class="quick-codes" id="w-quick"></div>
         <div class="man-row">
-          <div class="fld fld-title"><label>任務名稱</label><input type="text" id="w-title" placeholder="例：審核合約文件"></div>
-          <div class="fld"><label>計畫代碼</label><select id="w-code"></select></div>
-          <div class="fld"><label>優先級</label><select id="w-prio">
-            <option value="high">🔴 緊急</option>
-            <option value="medium" selected>🟡 一般</option>
-            <option value="low">🟢 低</option>
-          </select></div>
+          <div class="fld fld-title"><label>任務名稱</label><input type="text" id="w-title" placeholder="例：審核合約文件" oninput="onWorkTitleInput()"></div>
+          <div class="fld"><label>計畫代碼</label><select id="w-code" onchange="onWorkCodeChange()"></select></div>
+          <div class="fld" id="w-sub-wrap" style="display:none"><label>子項</label><select id="w-sub" onchange="this.dataset.touched='1'"></select></div>
+          <div class="fld fld-check"><label>緊急</label><label class="check-pill" for="w-urgent"><input type="checkbox" id="w-urgent"> <span>🔴 緊急</span></label></div>
           <div class="fld"><label>開始日期</label><input type="date" id="w-date"></div>
           <div class="fld"><label>結束日期（選填）</label><input type="date" id="w-edate"></div>
           <div class="fld"><label>任務類型（選填）</label><select id="w-type"><option value="">－ 選填 －</option></select></div>
@@ -583,11 +611,7 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
         <div style="font-size:11px;color:var(--text3);margin-bottom:8px">✈️ 出差 / 商務：在新增表單右側勾選「這次是出差」，會在週曆與月曆上用不同底色標示</div>
         <div class="man-row">
           <div class="fld fld-title"><label>行程名稱</label><input type="text" id="p-title" placeholder="例：台中旅遊、看診"></div>
-          <div class="fld"><label>優先級</label><select id="p-prio">
-            <option value="high">🔴 緊急</option>
-            <option value="medium" selected>🟡 一般</option>
-            <option value="low">🟢 低</option>
-          </select></div>
+          <div class="fld fld-check"><label>緊急</label><label class="check-pill" for="p-urgent"><input type="checkbox" id="p-urgent"> <span>🔴 緊急</span></label></div>
           <div class="fld"><label>開始日期</label><input type="date" id="p-date"></div>
           <div class="fld"><label>結束日期（選填）</label><input type="date" id="p-edate"></div>
           <div class="fld"><label>開始時間（選填）</label><input type="time" id="p-start"></div>
@@ -607,7 +631,6 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
         <button class="vtab" id="vt-week" onclick="setView('week')">📆 週曆</button>
         <button class="vtab" id="vt-cal" onclick="setView('cal')">📅 月曆</button>
         <button class="vtab" id="vt-notes" onclick="setView('notes')">📝 筆記</button>
-        <button class="vtab" id="vt-research" onclick="setView('research')">🔬 研究</button>
         <button class="vtab" id="vt-travel" onclick="setView('travel')">✈️ 出差</button>
         <button class="vtab" id="vt-search" onclick="setView('search')">🔍 搜尋</button>
       </div>
@@ -631,7 +654,7 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
     <div id="parsed-list"></div>
     <div class="modal-actions">
       <button class="btn btn-soft" onclick="closeModal('confirm-modal')">取消</button>
-      <button class="btn btn-ora" onclick="commitTasks()">✅ 確認儲存並推送行事曆</button>
+      <button class="btn btn-ora" onclick="commitTasks()">✅ 確認儲存</button>
     </div>
   </div>
 </div>
@@ -640,6 +663,11 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
 <div class="modal-overlay" id="proj-modal">
   <div class="modal">
     <div class="modal-title">⚙ 管理案子清單</div>
+    <div style="font-size:11px;color:var(--text3);margin:-8px 0 10px;line-height:1.7">
+      ☆ 設為<b style="color:var(--lead)">主責案</b>：專屬暖色、清單置頂、「今日建議」每天追蹤下一個節點。<br>
+      🗂 子項：把案子再細分（例如 9999Q → 規範建立／辦課／受訓），清單、旬卡、收穫都會分組。<br>
+      📁 結案：不再出現在下拉選單（任務與紀錄都保留，可隨時復原）。
+    </div>
     <div id="proj-list"></div>
     <div class="padd-row">
       <input type="text" id="new-code" placeholder="1234A" maxlength="5" style="max-width:90px;font-family:'JetBrains Mono',monospace;text-transform:uppercase">
@@ -794,74 +822,45 @@ textarea::placeholder{font-family:'Noto Sans TC',sans-serif;color:var(--text3)}
 
 <!-- XUN MODAL -->
 <div class="modal-overlay" id="xun-modal">
-  <div class="modal" style="max-width:520px">
+  <div class="modal" style="max-width:560px">
     <div class="modal-title">📋 旬卡摘要</div>
     <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
-      <select id="xun-year" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none"></select>
-      <select id="xun-month" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none">
+      <select id="xun-year" onchange="genXunSummary()" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none"></select>
+      <select id="xun-month" onchange="genXunSummary()" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none">
         <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
         <option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
         <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
         <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
       </select>
-      <select id="xun-period" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none">
+      <select id="xun-period" onchange="genXunSummary()" style="border:1.5px solid var(--border2);border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit;background:var(--white);outline:none">
         <option value="upper">上旬（1-10日）</option>
         <option value="mid">中旬（11-20日）</option>
         <option value="lower">下旬（21-31日）</option>
       </select>
-      <button class="btn btn-ora" onclick="genXunSummary()" style="padding:7px 14px">產生摘要</button>
+      <button class="btn btn-soft" onclick="genXunSummary()" style="padding:7px 14px">↻ 重新產生</button>
     </div>
     <div id="xun-result" style="background:var(--bg);border:1.5px solid var(--border2);border-radius:var(--r-sm);padding:14px;font-size:12px;line-height:1.8;min-height:120px;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;color:var(--text)"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px">
+      <button class="btn btn-soft" onclick="copyXun()">📋 複製旬卡</button>
+    </div>
+
+    <!-- 🌱 本旬收穫：掛在已經養成的「填旬卡」習慣上，每旬一句話 -->
+    <div class="hv-wrap">
+      <div class="hv-head"><span class="hv-head-title">🌱 本旬收穫</span><span class="hv-sub">只給自己看，不會放進旬卡文字；可留白</span></div>
+      <div class="hv-auto" id="hv-auto"></div>
+      <div class="hv-chips" id="hv-chips"></div>
+      <textarea id="hv-text" class="hv-input" onblur="saveHarvest(true)" placeholder="一句話就好：這旬搞定了什麼難題？學到什麼？下次想改進哪一點？&#10;（點上面的項目可直接帶入）"></textarea>
+      <div class="hv-row">
+        <span class="hv-hint" id="hv-hint"></span>
+        <button class="btn btn-soft" onclick="toggleHarvestHistory()" style="font-size:12px;padding:6px 12px">📖 過去的收穫</button>
+        <button class="btn btn-grn" onclick="saveHarvest(false)" style="font-size:12px;padding:6px 12px">儲存</button>
+      </div>
+      <div id="hv-history" class="hv-history"></div>
+    </div>
+
     <div class="modal-actions">
-      <button class="btn btn-soft" onclick="copyXun()">📋 複製</button>
       <button class="btn btn-ora" onclick="closeModal('xun-modal')">關閉</button>
     </div>
-  </div>
-</div>
-
-<!-- RESEARCH MODAL -->
-<div class="modal-overlay" id="res-modal">
-  <div class="modal" style="max-width:640px;max-height:94vh;overflow-y:auto">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-      <div class="modal-title" style="margin:0" id="res-modal-title">新增研究項目</div>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-soft" onclick="closeModal('res-modal')" style="font-size:12px;padding:6px 12px">取消</button>
-        <button class="btn btn-ora" onclick="saveResearch()" style="font-size:12px;padding:6px 12px">儲存</button>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px">
-      <div class="fld"><label>研究主題</label><input type="text" id="r-title" placeholder="例：鋼橋鋼腹版振動噪音解法研究"></div>
-      <div class="fld"><label>狀態</label>
-        <select id="r-status">
-          <option value="idea">💡 構思中</option>
-          <option value="active">🔬 進行中</option>
-          <option value="dormant">💤 擱置中</option>
-          <option value="done">✅ 完成</option>
-        </select>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-      <div class="fld"><label>研究領域 / 關聯</label><input type="text" id="r-field" placeholder="例：噪音振動、軌道幾何"></div>
-      <div class="fld"><label>目標期限（選填）</label><input type="date" id="r-deadline"></div>
-    </div>
-
-    <div class="fld" style="margin-bottom:12px">
-      <label>下一步行動</label>
-      <input type="text" id="r-nextstep" placeholder="例：找 3 篇關於正交各向異性板振動的 paper">
-    </div>
-
-    <div class="fld" style="margin-bottom:14px">
-      <label>💡 新增靈感記錄</label>
-      <textarea id="r-spark" placeholder="把現在腦子裡的想法先記下來…" style="height:70px;font-family:'Noto Sans TC',sans-serif;font-size:13px"></textarea>
-    </div>
-
-    <div class="fld" style="margin-bottom:14px">
-      <label>📄 文獻清單（每行一篇）</label>
-      <textarea id="r-papers" placeholder="例：Chen & Li (2021) - Vibration of orthotropic plate&#10;Remington (1987) - Wheel/rail noise" style="height:90px;font-size:12px"></textarea>
-    </div>
-
   </div>
 </div>
 
@@ -905,7 +904,7 @@ const CLAUDE_PROMPT=`請幫我整理以下信件或訊息中的待辦事項，�
 結束日期：（YYYY-MM-DD，若為跨日行程或出差請填，單日略過）
 開始時間：（HH:MM，若有則填，否則略過）
 結束時間：（HH:MM，若有則填，否則略過）
-優先級：（高 / 中 / 低）
+優先級：（緊急 或 一般）
 說明：（50字內背景說明）
 
 以下是要整理的內容：
@@ -943,17 +942,63 @@ function privHex(id){return PRIV_COLORS[getPrivCI(id)];}
 function privBg(id){return PRIV_BG[getPrivCI(id)];}
 function privMid(id){return PRIV_MID[getPrivCI(id)];}
 
-function cHex(code){const i=getCI(code);return i<0?'#607D8B':COLORS[i]||'#888';}
-function cBg(code){const i=getCI(code);return i<0?'#ECEFF1':COLOR_BG[i]||'#f5f5f5';}
-function cMid(code){const i=getCI(code);return i<0?'#CFD8DC':COLOR_MID[i]||'#ddd';}
+// ── ★ 主責案：專屬暖色 ──
+// 其他案子一律是冷色系（8 色輪流，案子多了會撞色），暖色只留給自己主責的案子 → 週曆、月曆、清單一眼就分得出來
+const LEAD_COLORS=['#B0601C','#96690F','#A4503A'];
+const LEAD_BG=['#FBF1E6','#FAF4E3','#FAEEEA'];
+const LEAD_MID=['#EFCFAE','#E8D9AC','#EBCDC4'];
+// p.lead 存「色票編號」1,2,3…（設為主責時取最小的空號），之後再加別的主責案，原本的顏色也不會跑掉
+function leadIdx(code){
+  if(!code)return -1;
+  const p=S.projects.find(x=>x.code===code);
+  if(!p||!p.lead)return -1;
+  return typeof p.lead==='number'?p.lead-1:0;
+}
+function isLeadCode(code){return leadIdx(code)>=0;}
+
+function cHex(code){const l=leadIdx(code);if(l>=0)return LEAD_COLORS[l%LEAD_COLORS.length];const i=getCI(code);return i<0?'#607D8B':COLORS[i]||'#888';}
+function cBg(code){const l=leadIdx(code);if(l>=0)return LEAD_BG[l%LEAD_BG.length];const i=getCI(code);return i<0?'#ECEFF1':COLOR_BG[i]||'#f5f5f5';}
+function cMid(code){const l=leadIdx(code);if(l>=0)return LEAD_MID[l%LEAD_MID.length];const i=getCI(code);return i<0?'#CFD8DC':COLOR_MID[i]||'#ddd';}
 
 function sortProjects(list){
   return [...list].sort((a,b)=>{
     if(a.code==='0000X')return 1;
     if(b.code==='0000X')return -1;
+    if(!!a.lead!==!!b.lead)return a.lead?-1:1; // 主責案排最前面
     const na=parseInt(a.code)||0,nb=parseInt(b.code)||0;
     return na-nb;
   });
+}
+
+// 任務 id：用時間戳，但保證不重複（同一毫秒連續新增時，舊寫法會撞號 → 卡片互相覆蓋）
+function newTaskId(){let id=Date.now();while(S.tasks.some(t=>t.id===id))id++;return id;}
+
+// ── 子項（案子底下的細分）──
+// 資料：project.subs=[{id,icon,name,kw:[關鍵字…]}]；task.sub=子項 id
+// kw 用來自動猜子項（新增／貼上時），猜錯可以手動改；照順序比對，先中先贏
+function projOf(code){return code?S.projects.find(p=>p.code===code)||null:null;}
+function subsOf(code){const p=projOf(code);return p&&Array.isArray(p.subs)?p.subs.filter(Boolean):[];}
+function subInfo(code,id){return id?subsOf(code).find(s=>s.id===id)||null:null;}
+function subKws(s){return (Array.isArray(s.kw)?s.kw:String(s.kw||'').split(/[,，、]/)).map(k=>String(k).trim().toLowerCase()).filter(Boolean);}
+function guessSub(code,text){
+  const t=String(text||'').toLowerCase();
+  if(!t.trim())return null;
+  for(const s of subsOf(code)){if(subKws(s).some(k=>t.includes(k)))return s.id;}
+  return null;
+}
+function subOptionsHTML(code,sel){
+  return '<option value="">－ 未分類 －</option>'+subsOf(code).map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.icon||'')} ${esc(s.name)}</option>`).join('');
+}
+// 舊代碼 → 新代碼（project.aliases，例：4009B 的 aliases 含 4789N）
+function resolveCode(code){
+  if(!code||S.projects.some(p=>p.code===code))return code;
+  const p=S.projects.find(p=>Array.isArray(p.aliases)&&p.aliases.includes(code));
+  return p?p.code:code;
+}
+// 代碼下拉：結案的不列（但目前選中的那個要留著，不然一編輯就被換掉）
+function codeOptionsHTML(sel){
+  return sortProjects(S.projects).filter(p=>!p.closed||p.code===sel)
+    .map(p=>`<option value="${p.code}" ${p.code===sel?'selected':''}>${p.lead?'★ ':''}${p.code} — ${esc(p.name)}</option>`).join('');
 }
 
 function loadCycleState(){
@@ -1010,11 +1055,10 @@ let S={
   _autoExpandDone:false,
   sortMode:'date',
   notes:[],
-  research:[],
-  editingResearch:null,
   noteFilter:null,
   tasks:[],
-  pending:[],calToken:null,expandedProjs:new Set(),expandedCards:new Set(),editingCard:null,
+  pending:[],expandedProjs:new Set(),expandedCards:new Set(),editingCard:null,
+  editingSubs:null,   // 正在編輯子項的案子代碼
   editingProj:null,
   cycle:loadCycleState(),
   routines:loadRoutines(),
@@ -1022,13 +1066,14 @@ let S={
   editingRoutine:null,
   dailyOpen:localStorage.getItem('tm-daily-open')!=='0',
   _lastDocCode:null,
+  harvest:{},   // 🌱 收穫：{ '2026-11-2': {y,m,p,text,updatedAt} }，key 尾碼 1/2/3 = 上/中/下旬
+  _hvKey:null,_hvMeta:null,_hvCand:[],
 };
 
 const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addH=t=>{const[h,m]=t.split(':').map(Number);return`${String((h+1)%24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;};
 
-// ── GOOGLE AUTH ──
-let tokenClient;
+// ── GOOGLE AUTH（只用來登入；Google 日曆同步已取消）──
 window.onload=async()=>{
   google.accounts.id.initialize({client_id:CFG.CLIENT_ID,callback:onLogin});
   google.accounts.id.renderButton(document.getElementById('g-btn'),{theme:'outline',size:'large',width:240});
@@ -1036,20 +1081,11 @@ window.onload=async()=>{
   // Init Firebase DB
   db=firebase.database();
 
-  // Calendar token client (only Calendar, no Sheets needed)
-  tokenClient=google.accounts.oauth2.initTokenClient({
-    client_id:CFG.CLIENT_ID,
-    scope:'https://www.googleapis.com/auth/calendar.events',
-    callback:r=>{
-      if(r.access_token){
-        S.calToken=r.access_token;
-        console.log('Calendar token OK');
-      }
-    },
-    error_callback:e=>{
-      console.log('Calendar token error (non-fatal):',e);
-    },
-  });
+  // 新增表單的日期預設今天（放在登入判斷前面，免得已登入時漏掉）
+  const td=fmtDate(new Date());
+  ['w-edate','p-edate'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('w-date').value=td;
+  document.getElementById('p-date').value=td;
 
   // Check if already logged in via sessionStorage
   const storedUser=sessionStorage.getItem('guser');
@@ -1058,10 +1094,6 @@ window.onload=async()=>{
     showApp(storedEmail);
     return;
   }
-  const td=fmtDate(new Date());
-  ['w-date','p-date','w-edate','p-edate'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
-  document.getElementById('w-date')&&(document.getElementById('w-date').value=td);
-  document.getElementById('p-date')&&(document.getElementById('p-date').value=td);
 };
 
 function onLogin(resp){
@@ -1079,17 +1111,11 @@ async function showApp(email){
   const uav=document.getElementById('u-av');
   if(uav)uav.textContent=email[0].toUpperCase();
 
-  // 先載入 Firebase 資料（不等 Calendar token）
   setSyncStatus('syncing','載入資料中…');
   await loadFromFirebase();
   setSyncStatus('ok','已同步 Firebase ✓');
   S.projects.forEach(p=>{if(p.code!=='0000X')getCI(p.code);});
   fillCodeSel();renderView();buildSuggestion();
-
-  // Calendar token 背景取得（不阻塞主流程）
-  try{
-    if(tokenClient)tokenClient.requestAccessToken({prompt:''});
-  }catch(e){console.log('Calendar token skipped:',e);}
 }
 
 function setSyncStatus(state,msg){
@@ -1125,24 +1151,16 @@ async function loadFromFirebase(){
       if(S.view==='notes')renderNotes();
     });
 
-    // 即時監聽 research
-    db.ref('cyy321_todo_9x7k/research').on('value',snap=>{
-      S.research=[];
-      if(snap.exists()){
-        const data=snap.val();
-        if(data)S.research=Object.values(data);
-      }
-      if(S.view==='research')renderResearch();
-    });
-
-    // 即時監聽 projects
+    // 即時監聽 projects（主責色、子項、結案都掛在案子上 → 更新後整頁重畫）
     db.ref('cyy321_todo_9x7k/projects').on('value',snap=>{
       if(snap.exists()){
-        const loaded=Object.values(snap.val());
+        const loaded=Object.values(snap.val()).filter(Boolean);
         if(loaded.length>0){
           S.projects=loaded;
           localStorage.setItem('tm-projs',JSON.stringify(S.projects));
-          fillCodeSel();
+          S.projects.forEach(p=>{if(p.code!=='0000X')getCI(p.code);});
+          renderView();buildSuggestion();
+          if(document.getElementById('proj-modal').classList.contains('show'))renderProjList();
         }
       }
     });
@@ -1169,6 +1187,12 @@ async function loadFromFirebase(){
       S.routineLogs=snap.exists()?(snap.val()||{}):{};
       localStorage.setItem('tm-routine-logs',JSON.stringify(S.routineLogs));
       renderDailyBar();
+    });
+
+    // 即時監聽 harvest（🌱 每旬收穫）
+    db.ref('cyy321_todo_9x7k/harvest').on('value',snap=>{
+      S.harvest=snap.exists()?(snap.val()||{}):{};
+      hvHint();renderHarvestHistory();
     });
   });
 }
@@ -1265,33 +1289,36 @@ function parsePaste(){
     const codeFromField=codeRaw?codeRaw.match(/\d{4}[A-Z]/):null;
     const codeFromBlock=block.match(/\d{4}[A-Z]/);
     const codeMatch=codeFromField||codeFromBlock;
-    const code=type==='work'?(codeMatch?codeMatch[0]:'0000X'):null;
+    // 舊代碼自動換成新代碼（例：信件裡還寫 4789N → 4009B）
+    const code=type==='work'?resolveCode(codeMatch?codeMatch[0]:'0000X'):null;
+    const sub=code?guessSub(code,title+' '+get(['說明','備註','note'])):null;
     const dateMatch=(dateRaw||'').match(/\d{4}-\d{2}-\d{2}/);
     const edateMatch=(edateRaw||'').match(/\d{4}-\d{2}-\d{2}/);
     const date=dateMatch?dateMatch[0]:todayStr();
     const endDate=edateMatch?edateMatch[0]:null;
     const startMatch=(startRaw||'').match(/\d{1,2}:\d{2}/);
     const endMatch=(endRaw||'').match(/\d{1,2}:\d{2}/);
-    const prioMap={'高':'high','中':'medium','低':'low','緊急':'high'};
-    tasks.push({title,type,taskType,code,date,endDate,time:startMatch?startMatch[0]:null,timeEnd:endMatch?endMatch[0]:null,priority:prioMap[prioRaw]||'medium',note,rawBlock:block});
+    // 優先級只分「緊急／一般」：寫高、緊急、是 都算緊急
+    const urgent=/高|緊急|是|high|urgent/i.test(prioRaw||'');
+    tasks.push({title,type,taskType,code,sub,date,endDate,time:startMatch?startMatch[0]:null,timeEnd:endMatch?endMatch[0]:null,priority:urgent?'high':'medium',note,rawBlock:block});
   });
   if(!tasks.length){toast('找不到任務格式，請確認內容','err');return;}
   S.pending=tasks;showConfirmModal();
 }
 
 function showConfirmModal(){
-  const opts=sortProjects(S.projects).map(p=>`<option value="${p.code}">${p.code} — ${p.name}</option>`).join('');
   document.getElementById('parsed-list').innerHTML=S.pending.map((t,i)=>`
   <div class="parsed-item">
     <div class="pi-head">
       <span style="font-size:13px">${t.type==='private'?'🏠':'🏢'}</span>
       <span style="color:${t.type==='private'?'#607D8B':'#1E88E5'}">${t.type==='private'?'私人行程':'公事任務'}</span>
-      <span style="font-size:11px;color:var(--text3);font-weight:400">${t.note||''}</span>
+      <span style="font-size:11px;color:var(--text3);font-weight:400">${esc(t.note||'')}</span>
     </div>
-    <div class="fi"><label>任務名稱</label><input type="text" value="${t.title}" id="pt${i}-title"></div>
+    <div class="fi"><label>任務名稱</label><input type="text" value="${esc(t.title)}" id="pt${i}-title"></div>
     ${t.type==='work'?`<div class="fi"><label>計畫代碼 ${t.code==='0000X'?'<span style="color:var(--red);font-size:10px">⚠ 請確認</span>':''}</label>
-    <select id="pt${i}-code" class="${t.code==='0000X'?'warn-sel':''}" onchange="this.className=this.value==='0000X'?'warn-sel':''">
-    ${opts.replace(`value="${t.code}"`,`value="${t.code}" selected`)}</select></div>
+    <select id="pt${i}-code" class="${t.code==='0000X'?'warn-sel':''}" onchange="this.className=this.value==='0000X'?'warn-sel':'';refreshSubSel('pt${i}-sub',this.value,document.getElementById('pt${i}-title').value)">
+    ${codeOptionsHTML(t.code)}</select></div>
+    <div class="fi" id="pt${i}-sub-wrap" style="${subsOf(t.code).length?'':'display:none'}"><label>子項</label><select id="pt${i}-sub">${subOptionsHTML(t.code,t.sub)}</select></div>
     <div class="fi"><label>分類</label><select id="pt${i}-type">
     <option value="">－ 未分類 －</option>
     ${S.taskTypes.map(x=>`<option value="${x.id}" ${t.taskType===x.id?'selected':''}>${x.icon} ${x.name}</option>`).join('')}
@@ -1304,11 +1331,7 @@ function showConfirmModal(){
       <div class="fi"><label>開始時間</label><input type="time" value="${t.time||''}" id="pt${i}-start"></div>
       <div class="fi"><label>結束時間</label><input type="time" value="${t.timeEnd||''}" id="pt${i}-end"></div>
     </div>
-    <div class="fi"><label>優先級</label><select id="pt${i}-prio">
-      <option value="high" ${t.priority==='high'?'selected':''}>🔴 緊急</option>
-      <option value="medium" ${t.priority==='medium'?'selected':''}>🟡 一般</option>
-      <option value="low" ${t.priority==='low'?'selected':''}>🟢 低</option>
-    </select></div>
+    <label class="check-pill" style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);cursor:pointer"><input type="checkbox" id="pt${i}-urgent" ${t.priority==='high'?'checked':''} style="accent-color:var(--red)"> 🔴 緊急</label>
   </div>`).join('');
   document.getElementById('confirm-modal').classList.add('show');
 }
@@ -1324,10 +1347,11 @@ async function commitTasks(){
     const end=document.getElementById(`pt${i}-end`)?.value||null;
     const code=t.type==='work'?(document.getElementById(`pt${i}-code`)?.value||'0000X'):null;
     const taskType=t.type==='work'?(document.getElementById(`pt${i}-type`)?.value||null):null;
-    const prio=document.getElementById(`pt${i}-prio`).value;
+    const sub=t.type==='work'?(document.getElementById(`pt${i}-sub`)?.value||null):null;
+    const prio=document.getElementById(`pt${i}-urgent`)?.checked?'high':'medium';
     if(!title||!date){toast('請填寫所有必填欄位','err');return;}
-    const task={id:Date.now()+i,type:t.type,title,code,taskType,date,endDate:edate,time:start,timeEnd:end,loc:'',priority:prio,done:false,calEventId:null,note:t.note||'',rawInfo:t.rawBlock||'',createdAt:Date.now()};
-    const evId=await pushCal(task);if(evId)task.calEventId=evId;
+    let id=newTaskId();while(newT.some(x=>x.id===id))id++;
+    const task={id,type:t.type,title,code,sub:subInfo(code,sub)?sub:null,taskType,date,endDate:edate,time:start,timeEnd:end,loc:'',priority:prio,done:false,note:t.note||'',rawInfo:t.rawBlock||'',createdAt:Date.now()};
     newT.push(task);
   }
   S.tasks.push(...newT);await save();
@@ -1340,8 +1364,18 @@ async function commitTasks(){
 function fillCodeSel(){
   const s=document.getElementById('w-code');
   if(!s)return;
-  const sorted=sortProjects(S.projects);
-  s.innerHTML=sorted.map(p=>`<option value="${p.code}">${p.code} — ${p.name}</option>`).join('');
+  // 保留目前選的；沒選過就用「上次用的案子」（以前每次畫面更新都會跳回第一個）
+  const cur=s.value||localStorage.getItem('tm-last-code')||'';
+  const curP=projOf(cur);
+  s.innerHTML=codeOptionsHTML(curP&&!curP.closed?cur:null);
+  // 子項下拉跟著目前的案子
+  const sub=document.getElementById('w-sub');
+  if(sub){
+    const keep=sub.value;
+    document.getElementById('w-sub-wrap').style.display=subsOf(s.value).length?'':'none';
+    sub.innerHTML=subOptionsHTML(s.value,keep);
+  }
+  renderQuickCodes();
   // Fill task type selectors
   ['w-type','filter-type'].forEach(id=>{
     const el=document.getElementById(id);
@@ -1352,6 +1386,49 @@ function fillCodeSel(){
   });
 }
 
+// ── 常用案子一鍵選：主責案 + 近 90 天最常新增的案子（最多 6 個）──
+function quickCodes(){
+  const since=Date.now()-90*86400000;
+  const cnt={};
+  S.tasks.forEach(t=>{if(t.type==='work'&&t.code&&t.code!=='0000X'&&(t.createdAt||0)>=since)cnt[t.code]=(cnt[t.code]||0)+1;});
+  const leads=S.projects.filter(p=>p.lead&&!p.closed).map(p=>p.code);
+  const top=Object.keys(cnt).filter(c=>{const p=projOf(c);return p&&!p.closed&&!leads.includes(c);}).sort((a,b)=>cnt[b]-cnt[a]);
+  return [...leads,...top].slice(0,6);
+}
+function renderQuickCodes(){
+  const el=document.getElementById('w-quick');
+  if(!el)return;
+  const cur=document.getElementById('w-code')?.value;
+  const list=quickCodes();
+  el.innerHTML=list.length?'<span class="qc-label">常用：</span>'+list.map(c=>
+    `<button class="qc${c===cur?' on':''}" style="--c:${cHex(c)};--cb:${cBg(c)};--cm:${cMid(c)}" onclick="pickCode('${c}')" title="${esc(projOf(c)?.name||'')}">${isLeadCode(c)?'★ ':''}${c}</button>`
+  ).join(''):'';
+}
+function pickCode(c){document.getElementById('w-code').value=c;onWorkCodeChange();}
+function onWorkCodeChange(){
+  const code=document.getElementById('w-code').value;
+  localStorage.setItem('tm-last-code',code);
+  document.getElementById('w-sub').dataset.touched='';
+  refreshSubSel('w-sub',code,document.getElementById('w-title').value);
+  renderQuickCodes();
+}
+// 打標題時自動猜子項（自己手動選過就不再改）
+function onWorkTitleInput(){
+  const sub=document.getElementById('w-sub');
+  if(!sub||sub.dataset.touched==='1')return;
+  const code=document.getElementById('w-code').value;
+  if(!subsOf(code).length)return;
+  sub.value=guessSub(code,document.getElementById('w-title').value)||'';
+}
+// 子項下拉：依代碼重建（沒有子項的案子就藏起來），並依標題先猜一個
+function refreshSubSel(selId,code,title){
+  const sel=document.getElementById(selId);
+  if(!sel)return;
+  const wrap=document.getElementById(selId+'-wrap');
+  if(wrap)wrap.style.display=subsOf(code).length?'':'none';
+  sel.innerHTML=subOptionsHTML(code,guessSub(code,title||''));
+}
+
 async function addWork(){
   const title=document.getElementById('w-title').value.trim();
   const code=document.getElementById('w-code').value;
@@ -1360,15 +1437,18 @@ async function addWork(){
   const start=document.getElementById('w-start').value||null;
   const end=document.getElementById('w-end').value||null;
   const taskType=document.getElementById('w-type')?.value||null;
-  const priority=document.getElementById('w-prio')?.value||'medium';
+  const sub=document.getElementById('w-sub')?.value||null;
+  const priority=document.getElementById('w-urgent')?.checked?'high':'medium';
   const isTravel=document.getElementById('w-travel')?.checked||false;
   if(!title){toast('請輸入任務名稱','err');return;}
   if(!date){toast('請選擇日期','err');return;}
   if(edate&&edate<date){toast('結束日期不可早於開始日期，已自動清除','info');edate=null;}
-  const task={id:Date.now(),type:'work',title,code,date,endDate:edate,time:start,timeEnd:end,loc:'',priority,taskType:taskType,isTravel,done:false,calEventId:null,note:'',rawInfo:'',createdAt:Date.now()};
-  const evId=await pushCal(task);if(evId)task.calEventId=evId;
+  const task={id:newTaskId(),type:'work',title,code,sub:subInfo(code,sub)?sub:null,date,endDate:edate,time:start,timeEnd:end,loc:'',priority,taskType:taskType,isTravel,done:false,note:'',rawInfo:'',createdAt:Date.now()};
+  localStorage.setItem('tm-last-code',code);
   S.tasks.push(task);await save();renderView();buildSuggestion();
   document.getElementById('w-title').value='';
+  document.getElementById('w-urgent').checked=false;
+  document.getElementById('w-sub').dataset.touched='';
   toast('✅ 公事任務已新增','ok');
 }
 
@@ -1379,48 +1459,20 @@ async function addPriv(){
   const start=document.getElementById('p-start').value||null;
   const end=document.getElementById('p-end').value||null;
   const loc=document.getElementById('p-loc').value.trim();
-  const priority=document.getElementById('p-prio')?.value||'medium';
+  const priority=document.getElementById('p-urgent')?.checked?'high':'medium';
   const isTravel=document.getElementById('p-travel')?.checked||false;
   if(!title){toast('請輸入行程名稱','err');return;}
   if(!date){toast('請選擇日期','err');return;}
   if(edate&&edate<date){toast('結束日期不可早於開始日期，已自動清除','info');edate=null;}
-  const task={id:Date.now(),type:'private',title,date,endDate:edate,time:start,timeEnd:end,loc,code:null,priority,isTravel,done:false,calEventId:null,note:'',rawInfo:'',createdAt:Date.now()};
-  const evId=await pushCal(task);if(evId)task.calEventId=evId;
+  const task={id:newTaskId(),type:'private',title,date,endDate:edate,time:start,timeEnd:end,loc,code:null,priority,isTravel,done:false,note:'',rawInfo:'',createdAt:Date.now()};
   S.tasks.push(task);await save();renderView();buildSuggestion();
   document.getElementById('p-title').value='';document.getElementById('p-loc').value='';
+  document.getElementById('p-urgent').checked=false;
   toast('✅ 私人行程已新增','ok');
 }
 
-// ── CALENDAR API ──
-async function pushCal(task){
-  if(!S.calToken)return null;
-  const hasEndDate=task.endDate&&task.endDate!==task.date;
-  let evStart,evEnd;
-  if(hasEndDate){
-    evStart={date:task.date};
-    const ed=new Date(task.endDate+'T00:00:00');ed.setDate(ed.getDate()+1);
-    evEnd={date:fmtDate(ed)};
-  }else{
-    const st=task.time||'09:00';
-    const et=task.timeEnd||addH(st);
-    evStart={dateTime:`${task.date}T${st}:00`,timeZone:'Asia/Taipei'};
-    evEnd={dateTime:`${task.date}T${et}:00`,timeZone:'Asia/Taipei'};
-  }
-  const ev={summary:task.type==='work'?`[${task.code}] ${task.title}`:task.title,start:evStart,end:evEnd,colorId:task.type==='work'?'9':'6',location:task.loc||undefined,description:task.note||undefined};
-  try{
-    const r=await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events',{method:'POST',headers:{'Authorization':`Bearer ${S.calToken}`,'Content-Type':'application/json'},body:JSON.stringify(ev)});
-    const d=await r.json();return d.id||null;
-  }catch(e){console.error(e);return null;}
-}
-
-async function deleteCal(eventId){
-  if(!S.calToken||!eventId)return;
-  try{await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${eventId}`,{method:'DELETE',headers:{'Authorization':`Bearer ${S.calToken}`}});}
-  catch(e){console.error(e);}
-}
-
 // ── VIEW ──
-function setView(v){S.view=v;['list','week','cal','notes','research','travel','search'].forEach(x=>{const el=document.getElementById('vt-'+x);if(el)el.className='vtab'+(x===v?' on':'');});renderView();}
+function setView(v){S.view=v;['list','week','cal','notes','travel','search'].forEach(x=>{const el=document.getElementById('vt-'+x);if(el)el.className='vtab'+(x===v?' on':'');});renderView();}
 function navPrev(){if(S.view==='cal'){S.calMonth--;if(S.calMonth<0){S.calMonth=11;S.calYear--;}}else if(S.view==='week'){S.weekOffset--;}renderView();}
 function navNext(){if(S.view==='cal'){S.calMonth++;if(S.calMonth>11){S.calMonth=0;S.calYear++;}}else if(S.view==='week'){S.weekOffset++;}renderView();}
 function renderView(){
@@ -1429,7 +1481,6 @@ function renderView(){
   else if(S.view==='week')renderWeek();
   else if(S.view==='cal')renderCal();
   else if(S.view==='notes')renderNotes();
-  else if(S.view==='research')renderResearch();
   else if(S.view==='travel')renderTravel();
   else if(S.view==='search')renderSearch();
 }
@@ -1467,11 +1518,24 @@ function overdueDays(t){
   return Math.floor((new Date(todayStr()+'T00:00:00')-new Date(base+'T00:00:00'))/86400000);
 }
 
+// 有效截止日（跨日任務看結束日）
+function taskEnd(t){return t.endDate&&t.endDate>t.date?t.endDate:t.date;}
+// 「剩 N 天 / 今天 / 明天 / 逾期 N 天」
+function dueLabel(date,today){
+  const d=Math.round((new Date(date+'T00:00:00')-new Date(today+'T00:00:00'))/86400000);
+  return d<0?`逾期 ${-d} 天`:d===0?'今天':d===1?'明天':`剩 ${d} 天`;
+}
+// 新加的區塊一律跳脫，避免標題裡的 < > " 把畫面弄壞
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 function isTravelDay(date){
   return S.tasks.some(t=>!isArchived(t)&&t.isTravel&&getTaskDates(t).includes(date));
 }
 function hasImportantDate(date){
   return S.tasks.some(t=>!isArchived(t)&&!t.done&&!isDeferred(t)&&getTaskDates(t).includes(date)&&(t.priority==='high'||t.isTravel));
+}
+function hasLeadDate(date){
+  return S.tasks.some(t=>!isArchived(t)&&!t.done&&!isDeferred(t)&&isLeadCode(t.code)&&getTaskDates(t).includes(date));
 }
 
 function renderMiniCalendar(){
@@ -1488,12 +1552,15 @@ function renderMiniCalendar(){
   for(let d=1;d<=daysInMonth;d++)cells.push({date:`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,other:false});
   while(cells.length%7!==0)cells.push({date:'',other:true});
   const todayStr=fmtDate(today);
-  el.innerHTML=`<div class="sug-mini-title">本月小日曆</div><div class="sug-mini-note">小點點表示高優先或出差日</div><div class="sug-mini-grid">${cells.map(c=>{
+  const anyLead=S.projects.some(p=>p.lead);
+  el.innerHTML=`<div class="sug-mini-title">本月小日曆</div><div class="sug-mini-note">小點點：<span style="color:var(--red)">●</span>緊急 <span style="color:var(--amber)">●</span>出差${anyLead?' <span style="color:var(--lead)">●</span>主責':''}</div><div class="sug-mini-grid">${cells.map(c=>{
     if(!c.date)return '<div class="sug-mini-cell"></div>';
     const isToday=c.date===todayStr;
     const isTravel=isTravelDay(c.date);
     const important=hasImportantDate(c.date);
-    return `<div class="sug-mini-cell${c.other?' other-month':''}${isToday?' today':''}${isTravel?' travel':''}">${parseInt(c.date.split('-')[2])}${important?`<span class="sug-mini-dot${isTravel?' travel':''}"></span>`:''}</div>`;
+    const lead=anyLead&&hasLeadDate(c.date);
+    const dotCls=lead?' lead':isTravel?' travel':'';
+    return `<div class="sug-mini-cell${c.other?' other-month':''}${isToday?' today':''}${isTravel?' travel':''}">${parseInt(c.date.split('-')[2])}${(important||lead)?`<span class="sug-mini-dot${dotCls}"></span>`:''}</div>`;
   }).join('')}</div>`;
 }
 
@@ -1666,6 +1733,9 @@ function renderList(){
     </div>`;
   }
 
+  // ── ★ 主責案（釘在最上方）──
+  html+=leadBlocksHTML(today,wt);
+
   // ── 暫緩區（釘在最上方，預設收合）──
   if(deferredTasks.length){
     const isOpen=S.expandedProjs.has('__defer__');
@@ -1700,7 +1770,7 @@ function renderList(){
         const pending=all.filter(t=>!t.done);
         const minDate=pending.length?pending.map(t=>t.date).sort()[0]:'9999';
         return{...p,tasks:all,pendingTasks:pending,minDate};
-      }).filter(Boolean).sort((a,b)=>a.minDate>b.minDate?1:-1);
+      }).filter(p=>p&&!p.lead).sort((a,b)=>a.minDate>b.minDate?1:-1); // 主責案已釘在最上方，這裡不重複
       const known=S.projects.map(p=>p.code);
       const unk=wt.filter(t=>!known.includes(t.code));
       if(unk.length)projWithDate.push({code:'???',name:'未知代碼',tasks:unk,pendingTasks:unk.filter(t=>!t.done),minDate:'9999'});
@@ -1726,7 +1796,7 @@ function renderList(){
             <span class="proj-arrow ${isOpen?'open':''}" id="proj-arrow-${p.code}">▶</span>
           </div>
           <div class="proj-tasks ${isOpen?'open':''}" id="proj-tasks-${p.code}">
-            ${p.tasks.sort((a,b)=>a.done===b.done?a.date>b.date?1:-1:a.done?1:-1).map(t=>taskCardHTML(t,today,c)).join('')}
+            ${projTasksHTML(p.code,p.tasks,today,c)}
           </div>
         </div>`;
       });
@@ -1831,6 +1901,42 @@ function renderList(){
   fillCodeSel();
 }
 
+// ★ 主責案區塊
+// 依計畫：完整、可展開的案子區塊（下方一般清單不再重複）
+// 依日期／依類型：只放摘要＋接下來 3 個節點（任務卡片本身留在日期分組裡，避免同一張卡出現兩次）
+function leadBlocksHTML(today,wt){
+  const leads=S.projects.filter(p=>p.lead);
+  if(!leads.length)return '';
+  const full=S.sortMode==='proj';
+  return leads.map(p=>{
+    const pending=S.tasks.filter(t=>t.code===p.code&&!t.done&&!isArchived(t)&&!isDeferred(t)).sort((a,b)=>a.date>b.date?1:-1);
+    const overdue=pending.filter(t=>taskEnd(t)<today);
+    const c=cHex(p.code),cb=cBg(p.code),cm=cMid(p.code);
+    const isOpen=full&&S.expandedProjs.has(p.code);
+    const nextRows=pending.slice(0,3).map(t=>{
+      const late=taskEnd(t)<today;
+      const ref=late?taskEnd(t):(t.date>today?t.date:today);
+      return `<div class="lead-next-row${late?' late':''}"><span class="lead-next-date">${t.date.slice(5).replace('-','/')}</span><span class="lead-next-title" title="${esc(t.title)}">${esc(t.title)}</span><span class="lead-next-left">${dueLabel(ref,today)}</span></div>`;
+    }).join('')||`<div class="lead-next-row empty">目前沒有排定的下一個節點 — 建議先把下個里程碑（送審、會議、交付）排進來</div>`;
+    const own=full?wt.filter(t=>t.code===p.code).sort((a,b)=>a.done===b.done?(a.date>b.date?1:-1):(a.done?1:-1)):[];
+    return `<div class="proj-block lead-block" style="--c:${c};--cb:${cb};--cm:${cm}">
+      <div class="proj-header" onclick="${full?`toggleProj('${p.code}')`:`focusLead('${p.code}')`}" title="${full?'展開 / 收合':'切到「依計畫」看完整清單'}">
+        <span class="lead-star">★ 主責</span>
+        <span class="proj-code-badge">${p.code}</span>
+        <span class="proj-name-text">${esc(p.name)}</span>
+        <div class="proj-stats">
+          ${overdue.length?`<span class="stat-pill stat-urgent">逾期 ${overdue.length}</span>`:''}
+          <span class="stat-pill stat-count">${pending.length} 件</span>
+        </div>
+        ${full?`<span class="proj-arrow ${isOpen?'open':''}" id="proj-arrow-${p.code}">▶</span>`:`<span class="proj-arrow">›</span>`}
+      </div>
+      <div class="lead-next">${nextRows}</div>
+      ${full?`<div class="proj-tasks ${isOpen?'open':''}" id="proj-tasks-${p.code}">${projTasksHTML(p.code,own,today,c)||'<div class="rt-empty">目前沒有任務</div>'}</div>`:''}
+    </div>`;
+  }).join('')+'<div style="height:4px"></div>';
+}
+function focusLead(code){S.sortMode='proj';S.expandedProjs.add(code);renderView();}
+
 function renderTravel(){
   document.getElementById('nav-label').textContent='';
   const el=document.getElementById('main-view');
@@ -1874,28 +1980,28 @@ function taskCardHTML(t,today,color){
   const odays=overdue?overdueDays(t):0;
   const deferred=isDeferred(t);
   const deferDue=isDeferDue(t);
-  const pc={high:'ph',medium:'pm',low:'pl'}[t.priority]||'pm';
-  const pl={high:'緊急',medium:'一般',low:'低'}[t.priority]||'一般';
   const isExpanded=S.expandedCards.has(t.id);
   const isEditing=S.editingCard===t.id;
-  const codeOpts=S.projects.map(p=>`<option value="${p.code}" ${p.code===t.code?'selected':''}>${p.code} — ${p.name}</option>`).join('');
   const dateDisplay=t.endDate&&t.endDate!==t.date?`${t.date} — ${t.endDate}`:t.date+(t.time?' '+t.time:'')+(t.timeEnd?' — '+t.timeEnd:'');
+  const sub=subInfo(t.code,t.sub);
+  const series=seriesParse(t.title);
   return`<div class="task-card ${t.type==='private'?'priv':''} ${t.done?'done-card':''} ${overdue&&!deferred?'overdue-card':''} ${deferred?'defer-card':''}" id="card-${t.id}" style="--c:${color}">
     <div class="chk ${t.done?'on '+(t.type==='private'?'gn':''):''}" onclick="toggleDone(${t.id})">${t.done?'✓':''}</div>
     <div class="task-body" onclick="toggleCard(${t.id})">
       <div class="task-title">${overdue?`<span style="color:var(--red);font-size:10px">逾期${odays>0?' '+odays+' 天':''} </span>`:''}${t.title}${t.endDate&&t.endDate!==t.date?` <span style="font-size:10px;color:var(--text3);font-weight:400">(跨日)</span>`:''}</div>
       <div class="task-meta">
         <span class="task-date">${dateDisplay}</span>
-        <span class="prio ${pc}">${pl}</span>
+        ${t.priority==='high'?'<span class="prio ph">緊急</span>':''}
         ${deferred?`<span style="font-size:10px;background:var(--amber-bg);color:var(--amber);padding:1px 6px;border-radius:6px">⏸ 暫緩${t.deferUntil?` · ${t.deferUntil} 再看`:''}</span>`:''}
         ${deferDue?`<span style="font-size:10px;background:var(--ora-bg);color:var(--ora2);padding:1px 6px;border-radius:6px">⏰ 該重新檢視了</span>`:''}
-        ${t.code?`<span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text3)">${t.code}</span>`:''}
+        ${t.code?(isLeadCode(t.code)?`<span class="lead-chip">★ ${t.code}</span>`:`<span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text3)">${t.code}</span>`):''}
+        ${sub?`<span class="sub-chip">${esc(sub.icon||'')} ${esc(sub.name)}</span>`:''}
         ${t.isTravel?`<span style="font-size:10px;background:var(--amber-bg);color:var(--amber);padding:1px 6px;border-radius:6px">✈️ 出差</span>`:''}
         ${(()=>{const tt=t.taskType?S.taskTypes.find(x=>x.id===t.taskType):null;return tt?`<span style="font-size:10px;background:var(--border);color:var(--text2);padding:1px 6px;border-radius:6px">${tt.icon} ${tt.name}</span>`:''})()}
-        ${t.calEventId?`<span class="synced">✓ 已同步</span>`:''}
       </div>
     </div>
     <div class="task-acts">
+      ${series?`<button class="t-btn nx" onclick="nextInSeries(${t.id})" title="建立下一次：${esc(series.make(series.n+1))}">＋下次</button>`:''}
       <button class="t-btn" onclick="startEdit(${t.id})" title="編輯">✏️</button>
       ${t.done?'':(deferred||deferDue
         ?`<button class="t-btn" onclick="undeferTask(${t.id})" title="拿回主清單處理">▶</button>`
@@ -1908,17 +2014,16 @@ function taskCardHTML(t,today,color){
     ${isEditing?`
     <div>
       <div class="edit-row"><div class="edit-field" style="grid-column:1/-1"><label>任務名稱</label><input type="text" id="e-title-${t.id}" value="${t.title.replace(/"/g,'&quot;')}"></div></div>
+      ${t.type==='work'?`<div class="edit-row">
+        <div class="edit-field"><label>計畫代碼</label><select id="e-code-${t.id}" onchange="refreshSubSel('e-sub-${t.id}',this.value,document.getElementById('e-title-${t.id}').value)">${codeOptionsHTML(t.code)}</select></div>
+        <div class="edit-field" id="e-sub-${t.id}-wrap" style="${subsOf(t.code).length?'':'display:none'}"><label>子項</label><select id="e-sub-${t.id}">${subOptionsHTML(t.code,t.sub)}</select></div>
+      </div>`:''}
       <div class="edit-row">
-        ${t.type==='work'?`<div class="edit-field"><label>計畫代碼</label><select id="e-code-${t.id}">${codeOpts}</select></div>`:'<div></div>'}
-        <div class="edit-field"><label>優先級</label><select id="e-prio-${t.id}">
-          <option value="high" ${t.priority==='high'?'selected':''}>🔴 緊急</option>
-          <option value="medium" ${t.priority==='medium'?'selected':''}>🟡 一般</option>
-          <option value="low" ${t.priority==='low'?'selected':''}>🟢 低</option>
+        <div class="edit-field"><label>任務類型</label><select id="e-type-${t.id}">
+          <option value="">－ 選填 －</option>
+          ${S.taskTypes.map(x=>`<option value="${x.id}" ${t.taskType===x.id?'selected':''}>${x.icon} ${x.name}</option>`).join('')}
         </select></div>
-      <div class="edit-field"><label>任務類型</label><select id="e-type-${t.id}">
-        <option value="">－ 選填 －</option>
-        ${S.taskTypes.map(x=>`<option value="${x.id}" ${t.taskType===x.id?'selected':''}>${x.icon} ${x.name}</option>`).join('')}
-      </select></div>
+        <div class="edit-field"><label>緊急</label><label style="display:flex;align-items:center;gap:8px;border:1.5px solid var(--border2);border-radius:6px;padding:6px 8px;background:var(--white)"><input type="checkbox" id="e-urgent-${t.id}" ${t.priority==='high'?'checked':''} style="accent-color:var(--red)"> <span style="font-size:12px;color:var(--text2)">🔴 緊急</span></label></div>
       </div>
       <div class="edit-row">
         <div class="edit-field"><label>開始日期</label><input type="date" id="e-date-${t.id}" value="${t.date}"></div>
@@ -1939,8 +2044,7 @@ function taskCardHTML(t,today,color){
     ${t.rawInfo?`<div class="detail-label">原始資訊</div><div class="detail-content" style="font-size:11px;font-family:'JetBrains Mono',monospace">${t.rawInfo}</div>`:''}
     ${t.note&&!t.rawInfo?`<div class="detail-label">說明</div><div class="detail-content">${t.note}</div>`:''}
     <div class="detail-label">備註</div>
-    <textarea class="detail-note" id="note-${t.id}" placeholder="新增備註…" onblur="saveNote(${t.id},this.value)">${t.note&&t.rawInfo?t.note:''}</textarea>
-    ${t.calEventId?`<div style="font-size:11px;color:var(--green);margin-top:6px">✓ 已同步至 Google Calendar</div>`:''}
+    <textarea class="detail-note" id="note-${t.id}" placeholder="新增備註…" onblur="saveTaskNote(${t.id},this.value)">${t.note&&t.rawInfo?t.note:''}</textarea>
     `}
   </div>`;
 }
@@ -1955,15 +2059,94 @@ async function saveEdit(id){
   t.endDate=document.getElementById(`e-edate-${id}`).value||null;
   t.time=document.getElementById(`e-start-${id}`).value||null;
   t.timeEnd=document.getElementById(`e-end-${id}`).value||null;
-  t.priority=document.getElementById(`e-prio-${id}`).value;
+  // 緊急勾起來＝high；取消勾選時，原本是 high 才降成一般（舊資料的「低」維持原樣）
+  const urgent=document.getElementById(`e-urgent-${id}`)?.checked;
+  if(urgent)t.priority='high';else if(t.priority==='high')t.priority='medium';
   t.taskType=document.getElementById(`e-type-${id}`)?.value||null;
   t.note=document.getElementById(`e-note-${id}`).value;
   t.loc=document.getElementById(`e-loc-${id}`)?.value||'';
   t.isTravel=document.getElementById(`e-travel-${id}`)?.checked||false;
-  if(t.type==='work')t.code=document.getElementById(`e-code-${id}`).value;
+  if(t.type==='work'){
+    t.code=document.getElementById(`e-code-${id}`).value;
+    const sub=document.getElementById(`e-sub-${id}`)?.value||null;
+    t.sub=subInfo(t.code,sub)?sub:null;
+  }
   S.editingCard=null;await save();renderView();buildSuggestion();toast('✅ 已儲存','ok');
 }
-async function saveNote(id,val){const t=S.tasks.find(t=>t.id===id);if(t&&t.note!==val){t.note=val;await save();}}
+// 任務卡片的備註（原本跟筆記的 saveNote 同名，被後面那個蓋掉 → 備註一直存不進去）
+async function saveTaskNote(id,val){const t=S.tasks.find(t=>t.id===id);if(t&&t.note!==val){t.note=val;await save();}}
+
+// ── 例會系列「＋下次」──
+// 認得：第N次／第 N 次／第N堂，或結尾數字（設計計算書11、軌道月會11）
+function seriesParse(title){
+  const s=String(title||'');
+  let m=s.match(/第\s*(\d{1,3})\s*(次|堂)/);
+  if(m)return{n:+m[1],make:k=>s.replace(m[0],`第${k}${m[2]}`)};
+  m=s.match(/^(.*[^\d\/\-\s])\s*(\d{1,2})$/);
+  if(m)return{n:+m[2],make:k=>m[1]+k};
+  return null;
+}
+function sameSeries(a,b){
+  const pa=seriesParse(a.title),pb=seriesParse(b.title);
+  return !!(pa&&pb&&a.code===b.code&&pa.make(0)===pb.make(0));
+}
+async function nextInSeries(id){
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t)return;
+  const sp=seriesParse(t.title);
+  if(!sp)return;
+  const nextTitle=sp.make(sp.n+1);
+  const dup=S.tasks.find(x=>x.id!==t.id&&sameSeries(x,t)&&seriesParse(x.title).n===sp.n+1);
+  if(dup&&!confirm(`已經有「${dup.title}」（${dup.date}）了，還要再建一筆嗎？`))return;
+  // 間隔：用同系列「上一次 → 這一次」的天數推算；找不到就抓 4 週
+  const prev=S.tasks.filter(x=>x.id!==t.id&&sameSeries(x,t)&&x.date<t.date).sort((a,b)=>a.date>b.date?-1:1)[0];
+  let gap=prev?Math.round((new Date(t.date+'T00:00:00')-new Date(prev.date+'T00:00:00'))/86400000):28;
+  if(gap<7||gap>62)gap=28;
+  const d=new Date(t.date+'T00:00:00');d.setDate(d.getDate()+gap);
+  const input=prompt(`建立下一次：\n「${nextTitle}」\n\n日期（YYYY-MM-DD）：`,fmtDate(d));
+  if(input===null)return;
+  const date=(input||'').trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('日期格式請用 YYYY-MM-DD','err');return;}
+  const nt={id:newTaskId(),type:t.type,title:nextTitle,code:t.code||null,sub:t.sub||null,taskType:t.taskType||null,
+    date,endDate:null,time:t.time||null,timeEnd:t.timeEnd||null,loc:t.loc||'',priority:'medium',
+    isTravel:!!t.isTravel,done:false,note:'',rawInfo:'',createdAt:Date.now()};
+  S.tasks.push(nt);await save();renderView();buildSuggestion();
+  toast(`✅ 已建立：${nextTitle}（${date.slice(5).replace('-','/')}）`,'ok');
+}
+
+// 週曆點任務 → 跳到清單並展開那張卡片
+function focusTask(id){
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t)return;
+  if(isArchived(t)){toast('這筆已經在 📦 封存區','info');return;}
+  S.expandedCards.add(id);
+  S.expandedProjs.add(t.type==='private'?'__priv__':t.code);
+  if(isDeferred(t))S.expandedProjs.add('__defer__');
+  setView('list');
+  setTimeout(()=>{
+    const el=document.getElementById('card-'+id);
+    if(!el)return;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.style.boxShadow='0 0 0 2px var(--ora)';
+    setTimeout(()=>{el.style.boxShadow='';},1600);
+  },60);
+}
+
+// 案子區塊裡的任務卡片：有子項的案子依子項分組（未分類放最後）
+function projTasksHTML(code,tasks,today,color){
+  const sorted=[...tasks].sort((a,b)=>a.done===b.done?(a.date>b.date?1:-1):(a.done?1:-1));
+  const subs=subsOf(code);
+  if(!subs.length)return sorted.map(t=>taskCardHTML(t,today,color)).join('');
+  let html='';
+  [...subs,{id:'',icon:'⬜',name:'未分類'}].forEach(s=>{
+    const items=sorted.filter(t=>(subInfo(code,t.sub)?t.sub:'')===s.id);
+    if(!items.length)return;
+    const pend=items.filter(t=>!t.done).length;
+    html+=`<div class="sub-head">${esc(s.icon||'')} ${esc(s.name)} <span class="sub-n">${pend?'待辦 '+pend:'✓ '+items.length}</span></div>`
+      +items.map(t=>taskCardHTML(t,today,color)).join('');
+  });
+  return html;
+}
 // ── 暫緩區：逾期但暫時無法處理，不封存也不佔用主清單 ──
 async function deferTask(id){
   const t=S.tasks.find(x=>x.id===id);
@@ -2028,8 +2211,6 @@ async function toggleDone(id){
 }
 async function delTask(id){
   if(!confirm('確定要刪除這個任務嗎？'))return;
-  const t=S.tasks.find(t=>t.id===id);
-  if(t&&t.calEventId){await deleteCal(t.calEventId);}
   S.tasks=S.tasks.filter(t=>t.id!==id);
   S.expandedCards.delete(id);
   await save();renderView();buildSuggestion();
@@ -2127,7 +2308,7 @@ function renderWeek(){
           const cb=isPriv?privBg(t.id):cBg(t.code);
           const tt2=t.taskType?S.taskTypes.find(x=>x.id===t.taskType):null;
           const done=t.done?'opacity:.4;text-decoration:line-through':'';
-          return`<div style="background:${cb};border-left:2px solid ${c};border-radius:4px;padding:2px 4px;margin-bottom:2px;cursor:pointer;${done}" onclick="openCalLink(${JSON.stringify(t).replace(/"/g,'&quot;')})" title="${t.title}">
+          return`<div style="background:${cb};border-left:2px solid ${c};border-radius:4px;padding:2px 4px;margin-bottom:2px;cursor:pointer;${done}" onclick="focusTask(${t.id})" title="${esc(t.title)}">
             <div style="font-size:9px;color:${c};font-family:'JetBrains Mono',monospace">${t.time||'全天'}${t.timeEnd?' — '+t.timeEnd:''}</div>
             <div style="font-size:10px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.title}</div>
             ${tt2?`<div style="font-size:9px;color:var(--text3)">${tt2.icon} ${tt2.name}</div>`:''}
@@ -2236,15 +2417,6 @@ function renderCal(){
   el.innerHTML=months.map(m=>buildMonthHTML(m.yr,m.mo)).join('');
 }
 
-function openCalLink(task){
-  if(task.calEventId){window.open(`https://calendar.google.com/calendar/r/eventedit/${task.calEventId}`,'_blank');return;}
-  const title=encodeURIComponent(task.type==='work'?`[${task.code}] ${task.title}`:task.title);
-  const date=task.date.replace(/-/g,'');
-  const st=task.time?date+'T'+task.time.replace(':','')+'00':date;
-  const et=task.timeEnd?date+'T'+task.timeEnd.replace(':','')+'00':task.time?date+'T'+addH(task.time).replace(':','')+'00':date;
-  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${st}/${et}`,'_blank');
-}
-
 // ── SUGGESTION ──
 
 function buildSuggestion(){
@@ -2258,7 +2430,7 @@ function buildSuggestion(){
   let parts=[];
   let tagHtml='';
 
-  if(!pending.length&&!S.research.length&&!deferredList.length){el.textContent='目前沒有待辦任務，好好休息 ☕';tags.innerHTML='';return;}
+  if(!pending.length&&!deferredList.length){el.textContent='目前沒有待辦任務，好好休息 ☕';tags.innerHTML='';return;}
 
   if(reviewDue.length){
     parts.push(`⏰ <b>${reviewDue.length} 件暫緩事項</b>到了重新檢視日：${reviewDue.map(t=>t.title).slice(0,2).join('、')}`);
@@ -2279,58 +2451,176 @@ function buildSuggestion(){
   }
   if(deferredList.length)tagHtml+=`<span class="stag" style="background:var(--amber-bg);color:var(--amber);border:1px solid #CBD3EE">⏸ 暫緩 ${deferredList.length} 件</span>`;
 
-  // Research dormancy nudge
-  const activeRes=S.research.filter(r=>r.status!=='done');
-  if(activeRes.length){
-    const dormant=activeRes.filter(r=>{
-      const last=r.lastTouchedAt||new Date(r.createdAt).toISOString().split('T')[0];
-      const diff=(new Date(today)-new Date(last))/86400000;
-      return diff>30;
-    });
-    if(dormant.length){
-      parts.push(`🔬 <b style="color:var(--teal2)">${dormant.length} 個研究</b>擱置超過 30 天：${dormant.map(r=>r.title).slice(0,2).join('、')}`);
-      tagHtml+=`<span class="stag" style="background:var(--teal-bg);color:var(--teal2);border:1px solid var(--teal-mid)">研究擱置 ${dormant.length}</span>`;
-    } else if(!pending.length){
-      // No tasks but have research: nudge
-      const r=activeRes.sort((a,b)=>(a.lastTouchedAt||'')>(b.lastTouchedAt||'')?1:-1)[0];
-      if(r)parts.push(`🔬 今天可以花點時間推進：<b>${r.title}</b>`);
-    }
-  }
+  // ★ 主責案：每天第一眼就看到它的下一個節點（放最上面）
+  const leadParts=[];let leadTags='';
+  S.projects.filter(p=>p.lead).forEach(p=>{
+    const lp=pending.filter(t=>t.code===p.code);
+    const od=lp.filter(t=>taskEnd(t)<today);
+    const nx=lp.find(t=>taskEnd(t)>=today);
+    let s=`<span style="color:${cHex(p.code)};font-weight:700">★ 主責 ${p.code}</span>　`;
+    if(od.length)s+=`<b>逾期 ${od.length} 件</b>・`;
+    s+=nx
+      ?`下個節點：<span style="font-weight:600">${esc(nx.title)}</span>（${nx.date.slice(5).replace('-','/')}，${dueLabel(nx.date>today?nx.date:today,today)}）`
+      :`<span style="color:var(--text3)">還沒排下一個節點，建議先排進來</span>`;
+    leadParts.push(s);
+    leadTags+=`<span class="stag stag-lead">★ ${p.code} 待辦 ${lp.length}</span>`;
+  });
 
-  el.innerHTML=parts.join('<br>')||'今天沒有緊急事項，保持進度 ☕';
-  tags.innerHTML=tagHtml;
+  el.innerHTML=[...leadParts,...parts].join('<br>')||'今天沒有緊急事項，保持進度 ☕';
+  tags.innerHTML=leadTags+tagHtml;
 }
 
 // ── PROJ MANAGER ──
 function openProjModal(){S.editingProj=null;renderProjList();document.getElementById('proj-modal').classList.add('show');}
 function renderProjList(){
+  const today=todayStr();
+  // 使用中在上（主責優先、再依代碼），結案的沉到下面，0000X 最後
   const sorted=[...S.projects].sort((a,b)=>{
     if(a.code==='0000X')return 1;
     if(b.code==='0000X')return -1;
+    if(!!a.closed!==!!b.closed)return a.closed?1:-1;
+    if(!!a.lead!==!!b.lead)return a.lead?-1:1;
     const na=parseInt(a.code)||0,nb=parseInt(b.code)||0;
     return na-nb;
   });
-  document.getElementById('proj-list').innerHTML=sorted.map((p,idx)=>{
+  let closedHeaderDone=false;
+  document.getElementById('proj-list').innerHTML=sorted.map(p=>{
     const c=p.code==='0000X'?'#aaa':cHex(p.code);
     const isEditing=S.editingProj===p.code;
-    return`<div>
-      <div class="proj-item-row">
+    const subs=subsOf(p.code);
+    // 閒置提示：沒有待辦、而且最後一筆任務超過 60 天 → 可能可以結案了
+    let idle='';
+    if(p.code!=='0000X'&&!p.closed){
+      const ts=S.tasks.filter(t=>t.code===p.code);
+      const open=ts.some(t=>!t.done&&!isArchived(t));
+      const last=ts.map(t=>taskEnd(t)).sort().pop();
+      if(!ts.length)idle='<span class="idle-tag">沒有任務</span>';
+      else if(!open){
+        const days=Math.round((new Date(today+'T00:00:00')-new Date(last+'T00:00:00'))/86400000);
+        if(days>=60)idle=`<span class="idle-tag" title="最後一筆任務 ${last}">${days} 天沒動</span>`;
+      }
+    }
+    let head='';
+    if(p.closed&&!closedHeaderDone){closedHeaderDone=true;head='<div style="font-size:11px;font-weight:700;color:var(--text3);margin:12px 0 2px">📁 已結案（不會出現在下拉選單）</div>';}
+    return`${head}<div>
+      <div class="proj-item-row${p.closed?' closed':''}">
         <span class="proj-code-s" style="background:${c}">${p.code}</span>
-        <span class="proj-nm">${p.name}</span>
-        ${p.code!=='0000X'?`<button class="proj-edit-btn" onclick="startProjEdit('${p.code}')">✏️ 編輯</button>
-        <button class="pdel" onclick="delProj('${p.code}')">✕</button>`:''}
+        <span class="proj-nm">${esc(p.name)}${p.lead?' <span class="lead-chip">★ 主責</span>':''}${(p.aliases||[]).length?` <span class="idle-tag" title="舊代碼會自動換成 ${p.code}">舊：${esc(p.aliases.join('、'))}</span>`:''} ${idle}</span>
+        ${p.code!=='0000X'?`${p.closed?'':`<button class="proj-edit-btn" onclick="toggleLead('${p.code}')" title="${p.lead?'取消主責':'設為主責案（專屬暖色、置頂、每日追蹤）'}" style="${p.lead?'color:var(--lead);font-weight:700':''}">${p.lead?'★':'☆'}</button>`}
+        <button class="proj-edit-btn" onclick="toggleSubEditor('${p.code}')" title="子項：把案子再細分">🗂${subs.length?' '+subs.length:''}</button>
+        <button class="proj-edit-btn" onclick="toggleClosed('${p.code}')" title="${p.closed?'復原成使用中':'結案：不再出現在下拉選單（資料都保留）'}">${p.closed?'↩ 復原':'📁 結案'}</button>
+        <button class="proj-edit-btn" onclick="startProjEdit('${p.code}')" title="編輯">✏️</button>
+        <button class="pdel" onclick="delProj('${p.code}')" title="刪除">✕</button>`:''}
       </div>
-      ${isEditing?`<div class="proj-edit-row">
+      ${isEditing?`<div class="proj-edit-row" style="flex-wrap:wrap">
         <input type="text" id="pe-code" value="${p.code}" maxlength="5" style="max-width:80px;font-family:'JetBrains Mono',monospace;text-transform:uppercase">
-        <input type="text" id="pe-name" value="${p.name}">
+        <input type="text" id="pe-name" value="${esc(p.name)}">
+        <input type="text" id="pe-alias" value="${esc((p.aliases||[]).join(','))}" placeholder="舊代碼（逗號分隔，選填）" style="max-width:170px;font-family:'JetBrains Mono',monospace;text-transform:uppercase" title="信件裡出現舊代碼時，自動換成這個案子">
         <button class="btn btn-ora" onclick="saveProjEdit('${p.code}')" style="font-size:12px;padding:6px 12px">儲存</button>
         <button class="btn btn-soft" onclick="cancelProjEdit()" style="font-size:12px;padding:6px 12px">取消</button>
       </div>`:''}
+      ${S.editingSubs===p.code?subEditorHTML(p):''}
     </div>`;
   }).join('');
 }
 function startProjEdit(code){S.editingProj=code;renderProjList();}
 function cancelProjEdit(){S.editingProj=null;renderProjList();}
+
+async function toggleClosed(code){
+  const p=projOf(code);
+  if(!p)return;
+  if(p.closed)delete p.closed;else{p.closed=true;delete p.lead;}
+  saveLocal();renderProjList();renderView();buildSuggestion();
+  toast(p.closed?`📁 ${code} 已結案，不再出現在下拉選單`:`↩ ${code} 已復原`,'ok');
+  await saveProjectsToFirebase();
+}
+
+// ── 子項編輯器 ──
+function toggleSubEditor(code){S.editingSubs=S.editingSubs===code?null:code;renderProjList();}
+function subEditorHTML(p){
+  const subs=subsOf(p.code);
+  const used=id=>S.tasks.filter(t=>t.code===p.code&&t.sub===id).length;
+  const unclassified=S.tasks.filter(t=>t.code===p.code&&!subInfo(p.code,t.sub)).length;
+  return`<div class="sub-mgr">
+    <div style="font-size:11px;color:var(--text3);margin-bottom:8px;line-height:1.6">圖示／名稱／自動分類關鍵字（逗號分隔；新增或貼上任務時，標題含這些字就自動歸到該子項，由上往下比對）</div>
+    ${subs.map((s,i)=>`<div class="sub-row">
+      <input id="sm-icon-${i}" value="${esc(s.icon||'')}" maxlength="2" style="width:38px;text-align:center">
+      <input id="sm-name-${i}" value="${esc(s.name)}" style="width:104px">
+      <input id="sm-kw-${i}" value="${esc((Array.isArray(s.kw)?s.kw:[]).join(','))}" style="flex:1" placeholder="關鍵字">
+      <span class="sub-n">${used(s.id)} 筆</span>
+      <button class="pdel" onclick="delSub('${p.code}',${i})" title="刪除這個子項">✕</button>
+    </div>`).join('')}
+    <div class="sub-row">
+      <input id="sm-icon-new" placeholder="📌" maxlength="2" style="width:38px;text-align:center">
+      <input id="sm-name-new" placeholder="新子項名稱" style="width:104px">
+      <input id="sm-kw-new" placeholder="關鍵字（選填）" style="flex:1">
+      <span class="sub-n"></span><span style="width:26px"></span>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px">
+      ${subs.length&&unclassified?`<button class="btn btn-soft" onclick="autoClassifySubs('${p.code}')" style="font-size:12px;padding:6px 12px">🪄 未分類 ${unclassified} 筆依關鍵字歸類</button>`:''}
+      <button class="btn btn-ora" onclick="saveSubs('${p.code}')" style="font-size:12px;padding:6px 12px">儲存子項</button>
+    </div>
+  </div>`;
+}
+function collectSubs(code){
+  const subs=subsOf(code).map((s,i)=>({
+    id:s.id,
+    icon:(document.getElementById('sm-icon-'+i)?.value||'').trim()||'📌',
+    name:(document.getElementById('sm-name-'+i)?.value||'').trim()||s.name,
+    kw:(document.getElementById('sm-kw-'+i)?.value||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean),
+  }));
+  const nn=(document.getElementById('sm-name-new')?.value||'').trim();
+  if(nn)subs.push({id:'s'+Date.now(),icon:(document.getElementById('sm-icon-new')?.value||'').trim()||'📌',name:nn,
+    kw:(document.getElementById('sm-kw-new')?.value||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean)});
+  return subs;
+}
+async function saveSubs(code){
+  const p=projOf(code);
+  if(!p)return;
+  p.subs=collectSubs(code);
+  saveLocal();renderProjList();renderView();
+  toast('✅ 子項已儲存','ok');
+  await saveProjectsToFirebase();
+}
+async function delSub(code,i){
+  const p=projOf(code);
+  if(!p)return;
+  const subs=collectSubs(code);
+  const s=subs[i];
+  if(!s)return;
+  const n=S.tasks.filter(t=>t.code===code&&t.sub===s.id).length;
+  if(!confirm(`刪除子項「${s.name}」？${n?`\n有 ${n} 筆任務會變成「未分類」（任務本身不會刪）。`:''}`))return;
+  subs.splice(i,1);
+  p.subs=subs;
+  if(n){S.tasks.forEach(t=>{if(t.code===code&&t.sub===s.id)t.sub=null;});await save();}
+  saveLocal();renderProjList();renderView();
+  await saveProjectsToFirebase();
+}
+async function autoClassifySubs(code){
+  const p=projOf(code);
+  if(!p)return;
+  p.subs=collectSubs(code); // 先套用畫面上剛改的關鍵字
+  const hits=S.tasks.filter(t=>t.code===code&&!subInfo(code,t.sub)).map(t=>({t,g:guessSub(code,t.title+' '+(t.note||''))})).filter(x=>x.g);
+  if(!hits.length){toast('沒有可以自動歸類的任務（關鍵字都沒對到）','info');await saveProjectsToFirebase();renderProjList();return;}
+  if(!confirm(`依關鍵字幫 ${hits.length} 筆未分類任務歸到子項？（之後仍可在卡片上 ✏️ 改）`))return;
+  hits.forEach(x=>{x.t.sub=x.g;});
+  await saveProjectsToFirebase();await save();
+  renderProjList();renderView();
+  toast(`🪄 已歸類 ${hits.length} 筆`,'ok');
+}
+async function toggleLead(code){
+  const p=S.projects.find(x=>x.code===code);
+  if(!p)return;
+  if(p.lead)delete p.lead;
+  else{
+    const used=new Set(S.projects.filter(x=>x.lead).map(x=>typeof x.lead==='number'?x.lead:1));
+    let slot=1;while(used.has(slot))slot++;
+    p.lead=slot;
+  }
+  saveLocal();renderProjList();fillCodeSel();renderView();buildSuggestion();
+  toast(p.lead?`★ ${code} 設為主責案`:`已取消 ${code} 的主責標記`,'ok');
+  await saveProjectsToFirebase();
+}
 async function saveProjEdit(oldCode){
   const newCode=document.getElementById('pe-code').value.trim().toUpperCase();
   const newName=document.getElementById('pe-name').value.trim();
@@ -2338,8 +2628,19 @@ async function saveProjEdit(oldCode){
   if(!/^\d{4}[A-Z]$/.test(newCode)){toast('格式：4數字+1大寫英文，例如 1234A','err');return;}
   if(newCode!==oldCode&&S.projects.find(p=>p.code===newCode)){toast('此代碼已存在','err');return;}
   const p=S.projects.find(p=>p.code===oldCode);if(!p)return;
+  const aliases=new Set((document.getElementById('pe-alias')?.value||'').toUpperCase().split(/[,，、\s]+/).filter(x=>/^\d{4}[A-Z]$/.test(x)));
   p.code=newCode;p.name=newName;
-  if(newCode!==oldCode){S.tasks.forEach(t=>{if(t.code===oldCode)t.code=newCode;});if(colorMap[oldCode]!==undefined){colorMap[newCode]=colorMap[oldCode];delete colorMap[oldCode];}}
+  if(newCode!==oldCode){
+    aliases.add(oldCode); // 改代碼時，舊代碼自動記成別名（之後信件寫舊代碼也會對到）
+    S.tasks.forEach(t=>{if(t.code===oldCode)t.code=newCode;});
+    // 筆記也要一起改（以前只改任務，筆記會掛在已不存在的代碼上）
+    let notesChanged=false;
+    S.notes.forEach(n=>{if(n.code===oldCode){n.code=newCode;notesChanged=true;}});
+    if(notesChanged)await saveNotes();
+    if(colorMap[oldCode]!==undefined){colorMap[newCode]=colorMap[oldCode];delete colorMap[oldCode];}
+  }
+  aliases.delete(newCode);
+  if(aliases.size)p.aliases=[...aliases];else delete p.aliases;
   S.editingProj=null;saveLocal();await saveProjectsToFirebase();await saveTasksToFirebase();renderProjList();fillCodeSel();renderView();
   toast('✅ 案子已更新','ok');
 }
@@ -2354,6 +2655,8 @@ async function addProj(){
   toast('✅ 案子已新增','ok');
 }
 async function delProj(code){
+  const n=S.tasks.filter(t=>t.code===code).length;
+  if(!confirm(`確定要刪除案子 ${code}？${n?`\n還有 ${n} 筆任務掛在這個代碼上（任務不會刪，但會變成「未知代碼」）。\n\n只是不想在下拉選單看到的話，用「📁 結案」就好。`:''}`))return;
   S.projects=S.projects.filter(p=>p.code!==code);
   saveLocal();await saveProjectsToFirebase();renderProjList();fillCodeSel();
 }
@@ -2507,9 +2810,6 @@ async function restoreTask(id){
 async function clearAllArchive(){
   if(!confirm('確定要永久刪除所有封存任務嗎？'))return;
   const archived=getArchivedTasks();
-  for(const t of archived){
-    if(t.calEventId)await deleteCal(t.calEventId);
-  }
   const ids=new Set(archived.map(t=>t.id));
   S.tasks=S.tasks.filter(t=>!ids.has(t.id));
   await save();renderArchiveList();renderView();buildSuggestion();
@@ -2623,7 +2923,7 @@ function routineRowHTML(x){
   if(r.kind==='doc'){
     const items=(x.log&&x.log.items)||[];
     const total=items.reduce((s,i)=>s+(Number(i.count)||0),0);
-    const opts=sortProjects(S.projects).map(p=>`<option value="${p.code}" ${p.code===S._lastDocCode?'selected':''}>${p.code}</option>`).join('');
+    const opts=sortProjects(S.projects).filter(p=>!p.closed||p.code===S._lastDocCode).map(p=>`<option value="${p.code}" ${p.code===S._lastDocCode?'selected':''}>${p.code}</option>`).join('');
     extra=`<div class="rt-doc" onclick="event.stopPropagation()">
       <select class="rt-sel" id="rtd-code">${opts}</select>
       <input class="rt-num" id="rtd-n" type="number" min="1" step="1" value="1">
@@ -2634,7 +2934,7 @@ function routineRowHTML(x){
       extra+=`<div class="rt-chips">${items.map((i,idx)=>`<span class="rt-chip">${i.code} × ${i.count}<button onclick="delDocEntry('${x.key}',${idx})" title="刪除">✕</button></span>`).join('')}</div>`;
     }
   }
-  const link=r.link==='xun'?`<button class="rt-link" onclick="openXunModal()">📋 開旬卡</button>`:'';
+  const link=r.link==='xun'?`<button class="rt-link" onclick="openXunModal('${x.due}')">📋 旬卡・🌱</button>`:'';
   return`<div class="rt-row ${x.done?'rt-done':''} ${(!x.done&&x.diff>0)?'rt-late-row':''} ${x.state==='soon'?'rt-soon-row':''}">
     <div class="chk ${x.done?'on gn':''}" onclick="toggleRoutine('${x.key}')">${x.done?'✓':''}</div>
     <div class="rt-main">
@@ -2880,20 +3180,26 @@ async function delRoutine(id){
 }
 
 // ── XUN SUMMARY ──
-function openXunModal(){
+// 旬卡常常是旬末過幾天才補填（例如 11/23 才補 11/20 那張）
+// → 預設帶到「最早一張還沒打勾的旬卡」；都勾完了才用本旬
+function pendingXunDue(){
+  const rows=routineRows().filter(x=>x.r.link==='xun'&&!x.done&&x.diff>=0).sort((a,b)=>a.due>b.due?1:-1);
+  return rows.length?rows[0].due:null;
+}
+function openXunModal(due){
   const now=new Date();
-  // Fill year selector
+  const target=(typeof due==='string'&&due)||pendingXunDue()||fmtDate(now);
+  const [ty,tm,td]=target.split('-').map(Number);
   const ySel=document.getElementById('xun-year');
   ySel.innerHTML='';
-  for(let y=now.getFullYear()-1;y<=now.getFullYear()+1;y++){
-    ySel.innerHTML+=`<option value="${y}" ${y===now.getFullYear()?'selected':''}>${y}年</option>`;
+  for(let y=Math.min(ty,now.getFullYear())-1;y<=now.getFullYear()+1;y++){
+    ySel.innerHTML+=`<option value="${y}" ${y===ty?'selected':''}>${y}年</option>`;
   }
-  // Set current month and period
-  document.getElementById('xun-month').value=now.getMonth()+1;
-  const day=now.getDate();
-  document.getElementById('xun-period').value=day<=10?'upper':day<=20?'mid':'lower';
-  document.getElementById('xun-result').textContent='';
+  document.getElementById('xun-month').value=tm;
+  document.getElementById('xun-period').value=td<=10?'upper':td<=20?'mid':'lower';
+  document.getElementById('hv-history').classList.remove('open');
   document.getElementById('xun-modal').classList.add('show');
+  genXunSummary(); // 打開就直接產生，不用再按一次
 }
 
 function genXunSummary(){
@@ -2905,6 +3211,8 @@ function genXunSummary(){
   const p=periodMap[period];
   const startDate=`${year}-${String(month).padStart(2,'0')}-${String(p.start).padStart(2,'0')}`;
   const endDate=`${year}-${String(month).padStart(2,'0')}-${String(Math.min(p.end,new Date(year,month,0).getDate())).padStart(2,'0')}`;
+
+  renderHarvestPanel(year,month,period,startDate,endDate);
 
   // Get tasks in range (work only)
   const inRange=S.tasks.filter(t=>{
@@ -2945,15 +3253,27 @@ ${docText?docText:'本旬無工作項目'}`.trim();
     grouped[key].push(t);
   });
 
-  S.projects.forEach(p=>{
+  const line=(t,indent)=>{
+    const dateStr=t.date+(t.endDate&&t.endDate!==t.date?` ～ ${t.endDate}`:'');
+    const timeStr=t.time?(` ${t.time}${t.timeEnd?' - '+t.timeEnd:''}`): '';
+    const doneStr=t.done?'  ✓':'';
+    return indent+'• '+dateStr+timeStr+'  '+t.title+doneStr+'\n';
+  };
+  sortProjects(S.projects).forEach(p=>{
     if(!grouped[p.code])return;
     text+=p.code+'  '+p.name+'\n';
-    grouped[p.code].forEach(t=>{
-      const dateStr=t.date+(t.endDate&&t.endDate!==t.date?` ～ ${t.endDate}`:'');
-      const timeStr=t.time?(` ${t.time}${t.timeEnd?' - '+t.timeEnd:''}`): '';
-      const doneStr=t.done?'  ✓':'';
-      text+='  • '+dateStr+timeStr+'  '+t.title+doneStr+'\n';
-    });
+    const subs=subsOf(p.code);
+    if(!subs.length){
+      grouped[p.code].forEach(t=>{text+=line(t,'  ');});
+    }else{
+      // 有子項的案子（例如 9999Q 部門的事）→ 依子項分小標
+      [...subs,{id:'',icon:'',name:'其他'}].forEach(s=>{
+        const items=grouped[p.code].filter(t=>(subInfo(p.code,t.sub)?t.sub:'')===s.id);
+        if(!items.length)return;
+        text+=`  ▸ ${s.name}\n`;
+        items.forEach(t=>{text+=line(t,'    ');});
+      });
+    }
     text+='\n';
   });
 
@@ -2976,12 +3296,132 @@ function copyXun(){
   navigator.clipboard.writeText(text).then(()=>toast('✅ 已複製到剪貼簿','ok')).catch(()=>toast('請手動複製','err'));
 }
 
+// ── 🌱 收穫 ──
+// 設計：不另外養新習慣，掛在已經穩定在做的「填旬卡」上（每旬一次）。
+// 系統先把本旬完成的事自動統計好，自己只要補一句話（或點一下帶入項目）；留白也沒關係。
+const XUN_LABEL={upper:'上旬',mid:'中旬',lower:'下旬'};
+const XUN_NO={upper:1,mid:2,lower:3};
+function hvKey(y,m,p){return `${y}-${pad2(m)}-${XUN_NO[p]}`;}
+function hvLabel(h){return `${h.y}年${h.m}月${XUN_LABEL[h.p]||''}`;}
+function hvDue(h){return `${h.y}-${pad2(h.m)}-${({upper:'10',mid:'20',lower:'25'})[h.p]||'10'}`;}
+
+function renderHarvestPanel(y,m,p,startDate,endDate){
+  S._hvKey=hvKey(y,m,p);S._hvMeta={y,m,p};
+  // 本旬（日期落在這一旬）且已完成的公事
+  const done=S.tasks.filter(t=>t.type==='work'&&t.done&&getTaskDates(t).some(d=>d>=startDate&&d<=endDate));
+  const byType={};
+  done.forEach(t=>{const k=t.taskType||'_none';byType[k]=(byType[k]||0)+1;});
+  const typeTxt=Object.keys(byType).sort((a,b)=>byType[b]-byType[a]).map(k=>{
+    const tt=S.taskTypes.find(x=>x.id===k);
+    return `${tt?tt.icon+' '+tt.name:'未分類'} ${byType[k]}`;
+  }).join(' · ');
+  const projN=new Set(done.map(t=>t.code)).size;
+  const doc=docSignStats(startDate,endDate);
+  let auto=done.length
+    ?`本旬完成 <b>${done.length}</b> 件（${projN} 個案子）：${typeTxt}`
+    :'這一旬還沒有勾選完成的公事（打勾後這裡會自動統計）';
+  if(doc.total)auto+=` · 公文簽核 ${doc.total} 件`;
+  // 有子項的案子：列出各子項完成幾件（例：部門的事｜辦課 2 · 規範建立 1）
+  S.projects.filter(pp=>subsOf(pp.code).length).forEach(pp=>{
+    const items=done.filter(t=>t.code===pp.code);
+    if(!items.length)return;
+    const parts=[...subsOf(pp.code),{id:'',icon:'',name:'其他'}].map(s=>{
+      const n=items.filter(t=>(subInfo(pp.code,t.sub)?t.sub:'')===s.id).length;
+      return n?`${esc(s.icon||'')}${esc(s.name)} ${n}`:'';
+    }).filter(Boolean).join(' · ');
+    auto+=`<div style="margin-top:2px">${esc(pp.name)}｜${parts}</div>`;
+  });
+  S.projects.filter(pp=>pp.lead).forEach(pp=>{
+    const items=done.filter(t=>t.code===pp.code);
+    if(items.length)auto+=`<div class="hv-lead" style="color:${cHex(pp.code)}">★ 主責 ${pp.code}：${items.map(t=>'✓ '+esc(t.title)).join('、')}</div>`;
+  });
+  document.getElementById('hv-auto').innerHTML=auto;
+
+  // 可一鍵帶入的「亮點候選」：主責案 > 緊急 > 交報告／交簡報／交付／審查
+  const rank=t=>isLeadCode(t.code)?0:t.priority==='high'?1:2;
+  S._hvCand=done
+    .filter(t=>isLeadCode(t.code)||t.priority==='high'||['report','slides','deliver','review'].includes(t.taskType))
+    .sort((a,b)=>rank(a)-rank(b)).slice(0,8).map(t=>t.title);
+  document.getElementById('hv-chips').innerHTML=S._hvCand
+    .map((tt,i)=>`<button class="hv-chip" onclick="hvInsert(${i})" title="帶入下方輸入框">＋ ${esc(tt)}</button>`).join('');
+
+  const cur=S.harvest[S._hvKey];
+  document.getElementById('hv-text').value=cur&&cur.text?cur.text:'';
+  hvHint();renderHarvestHistory();
+}
+
+function hvHint(){
+  const el=document.getElementById('hv-hint');
+  if(!el||!S._hvKey)return;
+  const cur=S.harvest[S._hvKey];
+  const n=harvestList().length;
+  el.textContent=cur&&cur.updatedAt
+    ?`✓ 已儲存（${fmtDate(new Date(cur.updatedAt))}）· 累積 ${n} 旬`
+    :`離開輸入框會自動儲存${n?` · 已累積 ${n} 旬`:''}`;
+}
+
+function hvInsert(i){
+  const ta=document.getElementById('hv-text');
+  const t=S._hvCand&&S._hvCand[i];
+  if(!ta||!t)return;
+  const base=ta.value.replace(/\s+$/,'');
+  ta.value=(base?base+'\n':'')+'・'+t+'：';
+  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+}
+
+async function saveHarvest(silent){
+  const ta=document.getElementById('hv-text');
+  if(!ta||!S._hvKey)return;
+  const key=S._hvKey,meta=S._hvMeta||{};
+  const text=ta.value.trim();
+  const prev=(S.harvest[key]&&S.harvest[key].text)||'';
+  if(text===prev){if(!silent&&text)toast('🌱 收穫已儲存','ok');return;}
+  const payload=text?{y:meta.y,m:meta.m,p:meta.p,text,updatedAt:Date.now()}:null;
+  if(payload)S.harvest[key]=payload;else delete S.harvest[key];
+  hvHint();renderHarvestHistory();
+  if(!silent)toast(text?'🌱 收穫已儲存':'已清除這一旬的收穫','ok');
+  if(!db)return;
+  try{
+    setSyncStatus('syncing','儲存中…');
+    await db.ref('cyy321_todo_9x7k/harvest/'+key).set(payload);
+    setSyncStatus('ok','已同步 Firebase ✓');
+  }catch(e){setSyncStatus('err','同步失敗');console.error('saveHarvest',e);}
+}
+
+function harvestList(){
+  return Object.keys(S.harvest||{}).sort().map(k=>S.harvest[k]).filter(h=>h&&h.text);
+}
+function toggleHarvestHistory(){
+  const el=document.getElementById('hv-history');
+  if(!el)return;
+  el.classList.toggle('open');
+  renderHarvestHistory();
+}
+function renderHarvestHistory(){
+  const el=document.getElementById('hv-history');
+  if(!el||!el.classList.contains('open'))return;
+  const list=harvestList().reverse();
+  el.innerHTML=list.length
+    ?`<div class="hv-hist-top"><span>共 ${list.length} 旬有紀錄</span><button class="hint-copy" onclick="copyHarvestAll()">📋 複製全部</button></div>`+
+      list.map(h=>`<div class="hv-item"><div class="hv-item-date">${hvLabel(h)}</div><div class="hv-item-txt">${esc(h.text)}</div></div>`).join('')
+    :'<div class="rt-empty">還沒有紀錄。每次填旬卡時順手寫一句，半年後就是一份完整的成果清單（年終、考績、更新履歷都用得到）。</div>';
+}
+function copyHarvestAll(){
+  const list=harvestList();
+  if(!list.length){toast('還沒有收穫紀錄','err');return;}
+  const text='【我的收穫紀錄】\n\n'+list.map(h=>`■ ${hvLabel(h)}\n${h.text}`).join('\n\n');
+  navigator.clipboard.writeText(text).then(()=>toast('✅ 已複製到剪貼簿','ok')).catch(()=>toast('請手動複製','err'));
+}
+
 // ── NOTES ──
-function fillNoteCodeSel(){
+function fillNoteCodeSel(keep){
   const s=document.getElementById('n-code');
   if(!s)return;
-  const cur=s.value;
-  s.innerHTML='<option value="">私人備忘</option>'+S.projects.map(p=>`<option value="${p.code}">${p.code} — ${p.name}</option>`).join('');
+  const cur=keep!==undefined?keep:s.value;
+  let html='<option value="">私人備忘</option>'+sortProjects(S.projects).filter(p=>!p.closed||p.code===cur).map(p=>`<option value="${p.code}">${p.lead?'★ ':''}${p.code} — ${esc(p.name)}</option>`).join('');
+  // 筆記掛的代碼不在案子清單裡時也要保留，否則一編輯儲存就被改成「私人備忘」
+  if(cur&&!S.projects.some(p=>p.code===cur))html+=`<option value="${esc(cur)}">${esc(cur)} —（不在案子清單）</option>`;
+  s.innerHTML=html;
   if(cur)s.value=cur;
 }
 
@@ -3016,8 +3456,7 @@ function openEditNote(id){
   S.editingNote=id;
   document.getElementById('note-modal-title').textContent='編輯筆記';
   document.getElementById('n-date').value=note.date||'';
-  fillNoteCodeSel();
-  document.getElementById('n-code').value=note.code||'';
+  fillNoteCodeSel(note.code||'');
   document.getElementById('n-type').value=note.type||'free';
   document.getElementById('n-title').value=note.title||'';
   if(note.type==='meeting'){
@@ -3144,6 +3583,25 @@ function renderNotes(){
     </div>`;
   });
 
+  // 代碼不在案子清單裡的筆記（以前這些會整個從筆記頁消失，只能靠搜尋找到）
+  const knownCodes=new Set(S.projects.map(p=>p.code));
+  Object.keys(groups).filter(k=>k!=='__priv__'&&!knownCodes.has(k)).sort().forEach(code=>{
+    const notes=groups[code].sort((a,b)=>b.date>a.date?1:-1);
+    const isOpen=S.expandedProjs.has('note_'+code);
+    html+=`<div class="proj-block" style="--c:#5F7F87;--cb:#F2F7F8;--cm:#DAE7EA;margin-bottom:10px">
+      <div class="proj-header" onclick="toggleProj('note_${esc(code)}')">
+        <div class="proj-color-dot"></div>
+        <span class="proj-code-badge">${esc(code)}</span>
+        <span class="proj-name-text" style="color:var(--text3)">不在案子清單（可到「⚙ 管理案子」新增此代碼）</span>
+        <div class="proj-stats"><span class="stat-pill stat-count">${notes.length} 篇</span></div>
+        <span class="proj-arrow ${isOpen?'open':''}" id="proj-arrow-note_${esc(code)}">▶</span>
+      </div>
+      <div class="proj-tasks ${isOpen?'open':''}" id="proj-tasks-note_${esc(code)}">
+        ${notes.map(n=>noteCardHTML(n,typeLabel)).join('')}
+      </div>
+    </div>`;
+  });
+
   // Private notes
   if(groups['__priv__']){
     const notes=groups['__priv__'].sort((a,b)=>b.date>a.date?1:-1);
@@ -3188,7 +3646,7 @@ function renderSearch(){
   const el=document.getElementById('main-view');
   el.innerHTML=`<div>
     <input type="text" class="search-input" id="search-input"
-      placeholder="搜尋任務、筆記內容、計畫代碼…"
+      placeholder="搜尋任務、筆記、收穫、計畫代碼…"
       oninput="doSearch(this.value)"
       autofocus>
     <div id="search-results"></div>
@@ -3211,7 +3669,7 @@ function doSearch(q){
 
   // Search tasks
   S.tasks.forEach(t=>{
-    const haystack=[t.title,t.code,t.note,t.rawInfo].filter(Boolean).join(' ').toLowerCase();
+    const haystack=[t.title,t.code,subInfo(t.code,t.sub)?.name,t.note,t.rawInfo].filter(Boolean).join(' ').toLowerCase();
     if(haystack.includes(query)){
       results.push({
         type:'task',id:t.id,
@@ -3238,6 +3696,15 @@ function doSearch(q){
     }
   });
 
+  // Search 🌱 harvest
+  Object.keys(S.harvest||{}).forEach(k=>{
+    const h=S.harvest[k];
+    if(!h||!h.text)return;
+    if((h.text+' '+hvLabel(h)).toLowerCase().includes(query)){
+      results.push({type:'harvest',due:hvDue(h),title:hvLabel(h)+' 收穫',meta:'🌱 收穫',preview:h.text,score:1});
+    }
+  });
+
   results.sort((a,b)=>b.score-a.score);
 
   if(!results.length){
@@ -3254,9 +3721,13 @@ function doSearch(q){
   el.innerHTML=`<div style="font-size:12px;color:var(--text3);margin-bottom:12px">找到 ${results.length} 筆結果</div>`+
   results.map(r=>{
     const preview=r.preview?highlight(r.preview.substring(0,100)+(r.preview.length>100?'…':''),query):'';
-    return`<div class="search-result" onclick="${r.type==='note'?`setView('notes');openEditNote(${r.id})`:`setView('list')`}">
+    const act=r.type==='note'?`setView('notes');openEditNote(${r.id})`:r.type==='harvest'?`openXunModal('${r.due}')`:`setView('list')`;
+    const tagBg=r.type==='note'?'var(--ora-bg)':r.type==='harvest'?'var(--green-bg)':'var(--blue-bg,#EFF6FF)';
+    const tagFg=r.type==='note'?'var(--ora2)':r.type==='harvest'?'var(--green)':'#1E88E5';
+    const tagTx=r.type==='note'?'筆記':r.type==='harvest'?'收穫':'任務';
+    return`<div class="search-result" onclick="${act}">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
-        <span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${r.type==='note'?'var(--ora-bg)':'var(--blue-bg,#EFF6FF)'};color:${r.type==='note'?'var(--ora2)':'#1E88E5'};font-weight:500">${r.type==='note'?'筆記':'任務'}</span>
+        <span style="font-size:10px;padding:1px 6px;border-radius:4px;background:${tagBg};color:${tagFg};font-weight:500">${tagTx}</span>
       </div>
       <div class="search-result-title">${highlight(r.title,query)}</div>
       <div class="search-result-meta">${r.meta}</div>
@@ -3264,213 +3735,6 @@ function doSearch(q){
     </div>`;
   }).join('');
 }
-
-// ── RESEARCH ──
-async function saveResearchToFirebase(){
-  if(!db)return;
-  try{
-    setSyncStatus('syncing','儲存中…');
-    const obj={};
-    S.research.forEach(r=>{obj[r.id]=r;});
-    await db.ref('cyy321_todo_9x7k/research').set(Object.keys(obj).length===0?null:obj);
-    setSyncStatus('ok','已同步 ✓');
-  }catch(e){console.error(e);setSyncStatus('err','同步失敗');}
-}
-
-function openNewResearch(){
-  S.editingResearch=null;
-  document.getElementById('res-modal-title').textContent='新增研究項目';
-  document.getElementById('r-title').value='';
-  document.getElementById('r-field').value='';
-  document.getElementById('r-status').value='idea';
-  document.getElementById('r-deadline').value='';
-  document.getElementById('r-nextstep').value='';
-  document.getElementById('r-spark').value='';
-  document.getElementById('r-papers').value='';
-  document.getElementById('res-modal').classList.add('show');
-}
-
-function openEditResearch(id){
-  const r=S.research.find(r=>r.id===id);
-  if(!r)return;
-  S.editingResearch=id;
-  document.getElementById('res-modal-title').textContent='編輯研究項目';
-  document.getElementById('r-title').value=r.title||'';
-  document.getElementById('r-field').value=r.field||'';
-  document.getElementById('r-status').value=r.status||'idea';
-  document.getElementById('r-deadline').value=r.deadline||'';
-  document.getElementById('r-nextstep').value=r.nextStep||'';
-  document.getElementById('r-spark').value='';
-  document.getElementById('r-papers').value=(r.papers||[]).join('\n');
-  document.getElementById('res-modal').classList.add('show');
-}
-
-async function saveResearch(){
-  const title=document.getElementById('r-title').value.trim();
-  if(!title){toast('請輸入研究主題','err');return;}
-  const sparkTxt=document.getElementById('r-spark').value.trim();
-  const papersRaw=document.getElementById('r-papers').value.trim();
-  const papers=papersRaw?papersRaw.split('\n').map(s=>s.trim()).filter(Boolean):[];
-  const now=Date.now();
-  const today=fmtDate(new Date());
-
-  if(S.editingResearch){
-    const r=S.research.find(r=>r.id===S.editingResearch);
-    if(!r){closeModal('res-modal');return;}
-    r.title=title;
-    r.field=document.getElementById('r-field').value.trim();
-    r.status=document.getElementById('r-status').value;
-    r.deadline=document.getElementById('r-deadline').value||null;
-    r.nextStep=document.getElementById('r-nextstep').value.trim();
-    r.papers=papers;
-    r.updatedAt=now;
-    r.lastTouchedAt=today;
-    if(sparkTxt){
-      if(!r.sparks)r.sparks=[];
-      r.sparks.unshift({date:today,text:sparkTxt,ts:now});
-    }
-  } else {
-    const r={
-      id:now,
-      title,
-      field:document.getElementById('r-field').value.trim(),
-      status:document.getElementById('r-status').value,
-      deadline:document.getElementById('r-deadline').value||null,
-      nextStep:document.getElementById('r-nextstep').value.trim(),
-      papers,
-      sparks:sparkTxt?[{date:today,text:sparkTxt,ts:now}]:[],
-      createdAt:now,
-      updatedAt:now,
-      lastTouchedAt:today,
-    };
-    S.research.push(r);
-  }
-
-  // 先關 modal、更新畫面，再背景同步
-  closeModal('res-modal');
-  renderResearch();
-  toast('✅ 研究項目已儲存','ok');
-  saveResearchToFirebase();
-}
-
-async function addSparkQuick(id){
-  const txt=prompt('記下這個靈感：');
-  if(!txt||!txt.trim())return;
-  const r=S.research.find(r=>r.id===id);
-  if(!r)return;
-  const today=fmtDate(new Date());
-  if(!r.sparks)r.sparks=[];
-  r.sparks.unshift({date:today,text:txt.trim(),ts:Date.now()});
-  r.lastTouchedAt=today;
-  r.updatedAt=Date.now();
-  await saveResearchToFirebase();
-  renderResearch();
-  toast('💡 靈感已記錄','ok');
-}
-
-async function deleteResearch(id){
-  if(!confirm('確定要刪除此研究項目嗎？'))return;
-  S.research=S.research.filter(r=>r.id!==id);
-  await saveResearchToFirebase();
-  renderResearch();
-  toast('✅ 已刪除','ok');
-}
-
-function toggleResCard(id){
-  const el=document.getElementById('res-detail-'+id);
-  if(!el)return;
-  el.classList.toggle('open');
-}
-
-function renderResearch(){
-  document.getElementById('nav-label').textContent='';
-  const el=document.getElementById('main-view');
-  const today=fmtDate(new Date());
-
-  const statusLabel={idea:'💡 構思中',active:'🔬 進行中',dormant:'💤 擱置中',done:'✅ 完成'};
-  const statusClass={idea:'rs-idea',active:'rs-active',dormant:'rs-dormant',done:'rs-done'};
-
-  // Check dormancy: lastTouchedAt > 30 days ago
-  function isDormantWarn(r){
-    if(r.status==='done')return false;
-    const lastDate=r.lastTouchedAt||r.createdAt;
-    if(!lastDate)return false;
-    const diff=(new Date(today)-new Date(typeof lastDate==='number'?new Date(lastDate).toISOString().split('T')[0]:lastDate))/86400000;
-    return diff>30;
-  }
-
-  const active=S.research.filter(r=>r.status!=='done').sort((a,b)=>{
-    const order={active:0,idea:1,dormant:2};
-    return(order[a.status]??3)-(order[b.status]??3);
-  });
-  const done=S.research.filter(r=>r.status==='done');
-
-  let html=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-    <div style="font-size:13px;color:var(--text2)">共 ${S.research.length} 個研究項目</div>
-    <button class="btn btn-ora" onclick="openNewResearch()" style="padding:7px 16px">＋ 新增研究</button>
-  </div>`;
-
-  if(!S.research.length){
-    el.innerHTML=html+`<div class="empty"><div class="empty-ico">🔬</div>還沒有研究項目<br><span style="font-size:11px;color:var(--text3)">把有興趣的題目、靈感記在這裡，避免遺忘</span></div>`;
-    return;
-  }
-
-  function resCardHTML(r){
-    const warn=isDormantWarn(r);
-    const daysSince=r.lastTouchedAt?(Math.floor((new Date(today)-new Date(r.lastTouchedAt))/86400000)):null;
-    const sparks=r.sparks||[];
-    const papers=r.papers||[];
-    return`<div class="res-card ${r.status==='done'?'done-res':warn?'dormant':''}" onclick="toggleResCard(${r.id})">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-        <div style="flex:1">
-          <div class="res-title">${r.title}</div>
-          ${r.field?`<div class="res-field">📌 ${r.field}</div>`:''}
-          <div class="res-meta">
-            <span class="res-status ${statusClass[r.status]||'rs-idea'}">${statusLabel[r.status]||r.status}</span>
-            ${r.deadline?`<span class="res-deadline">📅 ${r.deadline}</span>`:''}
-            ${warn?`<span class="res-dormant-warn">⚠ 已 ${daysSince} 天未動</span>`:''}
-            ${sparks.length?`<span style="font-size:10px;color:var(--text3)">💡 ${sparks.length} 筆靈感</span>`:''}
-            ${papers.length?`<span style="font-size:10px;color:var(--text3)">📄 ${papers.length} 篇文獻</span>`:''}
-          </div>
-          ${r.nextStep?`<div class="res-next">→ ${r.nextStep}</div>`:''}
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
-          <button onclick="event.stopPropagation();addSparkQuick(${r.id})" class="t-btn" title="記下靈感">💡</button>
-          <button onclick="event.stopPropagation();openEditResearch(${r.id})" class="t-btn">✏️</button>
-          <button onclick="event.stopPropagation();deleteResearch(${r.id})" class="t-btn del">✕</button>
-        </div>
-      </div>
-
-      <div class="res-detail" id="res-detail-${r.id}">
-        ${sparks.length?`<div class="spark-list">
-          <div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px;letter-spacing:.04em">SPARKS / 靈感記錄</div>
-          ${sparks.map(s=>`<div class="spark-item"><span class="spark-date">${s.date}</span><span class="spark-txt">${s.text}</span></div>`).join('')}
-        </div>`:'<div style="font-size:12px;color:var(--text3);padding:8px 0">還沒有靈感記錄，點 💡 按鈕快速記錄</div>'}
-        ${papers.length?`<div class="paper-list">
-          <div style="font-size:11px;font-weight:600;color:var(--text3);margin:10px 0 5px;letter-spacing:.04em">PAPERS / 文獻清單</div>
-          ${papers.map(p=>`<div class="paper-item">${p}</div>`).join('')}
-        </div>`:''}
-        <div class="res-act-row">
-          <button class="btn btn-soft" onclick="event.stopPropagation();openEditResearch(${r.id})" style="font-size:11px;padding:5px 12px">✏️ 編輯</button>
-          <button class="btn" onclick="event.stopPropagation();addSparkQuick(${r.id})" style="font-size:11px;padding:5px 12px;background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-mid)">💡 記下靈感</button>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  if(active.length){
-    html+=`<div style="font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.05em;margin-bottom:10px">🔬 進行中 / 構思中</div>`;
-    html+=active.map(resCardHTML).join('');
-  }
-  if(done.length){
-    html+=`<div style="font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.05em;margin:16px 0 10px">✅ 已完成</div>`;
-    html+=done.map(resCardHTML).join('');
-  }
-
-  el.innerHTML=html;
-}
-
-
 
 function closeModal(id){document.getElementById(id).classList.remove('show');}
 
